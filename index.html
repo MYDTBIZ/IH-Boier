@@ -1,0 +1,1333 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07101E">
+<meta name="description" content="전열봉 스케일 고장 없는 전자기 유도(IH) 산업용 온수보일러. 물과 전기를 완전히 분리한 비접촉 유도가열, 30~800kW 맞춤 사양 설계와 설치 지원.">
+<title>IH 유도가열 온수보일러 · 기술중개</title>
+<style>
+/* ============================================================
+   IH 유도가열 온수보일러 · 기술중개 (단일 파일 랜딩 페이지)
+   Look: 산업 설비 도면실 — 딥 네이비 그라운드 위 앰버 코일 라인.
+   따뜻한 앰버(#F5A524)는 열과 전기, 쿨 슬레이트는 물과 강철.
+   ============================================================ */
+:root{
+  color-scheme: light dark;
+  --navy-950:#07101E;
+  --navy-900:#0A1729;
+  --navy-800:#0F2038;
+  --ground:#F2F5F9;
+  --card:#FFFFFF;
+  --fill:#E9EEF5;
+  --fill-2:#F6F8FB;
+  --text:#0C1726;
+  --quiet:#526073;
+  --faint:#5F6C7E;
+  --line:#D8E1EB;
+  --amber:#F5A524;
+  --amber-strong:#B45309;
+  --amber-soft:#FFF2D9;
+  --on-navy:#F7FAFE;
+  --on-navy-quiet:#A9B7C9;
+  --danger:#B42318;
+  --header-bg:rgba(7,16,30,.86);
+  --radius-lg:28px;
+  --radius-md:20px;
+  --radius-sm:14px;
+  --container:1120px;
+  --gutter:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#070D17;
+    --card:#0F1A2B;
+    --fill:#172538;
+    --fill-2:#0B1422;
+    --text:#EEF3FA;
+    --quiet:#A6B4C7;
+    --faint:#8A9AB0;
+    --line:#1F3149;
+    --amber:#FBBF24;
+    --amber-strong:#FBBF24;
+    --amber-soft:rgba(251,191,36,.12);
+    --danger:#FCA5A5;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--text);
+  font-family:Pretendard,"Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  font-variant-numeric:tabular-nums;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p,figure{margin:0}
+ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--amber-strong);outline-offset:3px;border-radius:8px}
+.hero :focus-visible,.site-header :focus-visible,.section-calc :focus-visible,.site-footer :focus-visible{outline-color:var(--amber)}
+::selection{background:var(--amber);color:#07101E}
+.skip-link{position:absolute;left:12px;top:-80px;z-index:100;background:var(--amber);color:#07101E;padding:10px 16px;border-radius:10px;font-weight:800;transition:top .15s}
+.skip-link:focus{top:12px}
+.container{
+  width:100%;
+  max-width:var(--container);
+  margin-inline:auto;
+  padding-left:max(var(--gutter),env(safe-area-inset-left));
+  padding-right:max(var(--gutter),env(safe-area-inset-right));
+}
+@media (min-width:760px){:root{--gutter:32px}}
+@media (min-width:1184px){:root{--gutter:32px}}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:var(--header-bg);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  padding-top:env(safe-area-inset-top);
+  color:var(--on-navy);
+}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:15.5px;letter-spacing:-.03em;line-height:1.2;min-width:0}
+.brand-mark{width:34px;height:34px;flex:0 0 auto}
+.brand small{display:block;margin-top:2px;font-size:10.5px;font-weight:500;color:var(--on-navy-quiet);letter-spacing:-.01em}
+.nav{display:none;align-items:center;gap:26px;font-size:14px;font-weight:600;color:var(--on-navy-quiet);letter-spacing:-.02em}
+.nav a{padding:10px 0;transition:color .15s}
+.nav a:hover{color:#fff}
+.header-cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 15px;border-radius:999px;
+  background:var(--amber);color:#07101E;font-weight:800;font-size:13.5px;white-space:nowrap;
+  transition:transform .12s ease-out,filter .15s;
+}
+.header-cta:active{transform:scale(.97)}
+@media (max-width:380px){
+  .site-header .container{gap:8px}
+  .brand{font-size:14px;gap:8px}
+  .brand-mark{width:30px;height:30px}
+  .brand small{display:none}
+  .header-cta{padding:0 12px;font-size:13px}
+}
+@media (min-width:960px){
+  .site-header .container{height:72px}
+  .nav{display:flex}
+  .brand{font-size:17px}
+  .brand-mark{width:36px;height:36px}
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:0 22px;border-radius:15px;border:0;
+  font-weight:800;font-size:15.5px;letter-spacing:-.02em;text-align:center;line-height:1.3;
+  transition:transform .12s ease-out,filter .15s,background-color .15s,color .15s;
+}
+.btn:active{transform:scale(.97)}
+.btn svg{width:19px;height:19px;flex:0 0 auto}
+.btn-amber{background:var(--amber);color:#07101E}
+.btn-amber:hover{filter:brightness(1.05)}
+.btn-ghost-light{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.btn-ghost-light:hover{background:rgba(255,255,255,.13)}
+.btn-outline{background:var(--card);color:var(--text);border:1.5px solid var(--line)}
+.btn-outline:hover{border-color:var(--amber-strong)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 520px at 88% 4%,rgba(245,165,36,.17),transparent 62%),
+    radial-gradient(700px 500px at 0% 100%,rgba(56,189,248,.10),transparent 60%),
+    linear-gradient(155deg,#060F1C 0%,#0A1B31 52%,#0F2945 100%);
+  color:var(--on-navy);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(148,163,184,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.075) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse at 62% 18%,#000 18%,transparent 74%);
+  mask-image:radial-gradient(ellipse at 62% 18%,#000 18%,transparent 74%);
+}
+.hero-grid{position:relative;display:grid;gap:38px;padding-top:46px;padding-bottom:58px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 13px;margin-bottom:20px;
+  border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.05);
+  font-size:12.5px;font-weight:600;color:#D7E2EF;letter-spacing:-.01em;line-height:1.4;
+}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(245,165,36,.18);flex:0 0 auto}
+.hero h1{
+  font-size:clamp(2rem,8.4vw,3.5rem);
+  line-height:1.16;font-weight:800;letter-spacing:-.045em;color:#fff;
+  text-wrap:balance;
+}
+.hero h1 .hl{color:var(--amber)}
+.hero-sub{
+  margin-top:19px;max-width:35em;
+  font-size:15.5px;line-height:1.72;font-weight:500;color:#BCC9D9;letter-spacing:-.015em;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}
+.hero-actions .btn{flex:1 1 190px}
+@media (min-width:560px){.hero-actions .btn{flex:0 0 auto}}
+.hero-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:32px}
+.hero-specs div{background:rgba(255,255,255,.055);border-radius:14px;padding:12px 14px;min-width:0}
+.hero-specs dt{font-size:11.5px;font-weight:500;color:#93A5BB;letter-spacing:-.01em}
+.hero-specs dd{margin-top:1px;font-size:18px;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.3}
+@media (min-width:600px){.hero-specs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.diagram-card{
+  border-radius:24px;padding:12px 12px 14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  border:1px solid rgba(255,255,255,.11);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.diagram-card svg{width:100%;height:auto}
+.diagram-card text{font-family:inherit}
+.diagram-card figcaption{font-size:11.5px;color:#8FA2B8;text-align:center;line-height:1.5;margin-top:2px;padding:0 6px}
+.flow{animation:dashflow 2.6s linear infinite}
+.coil-glow{animation:coilpulse 3.4s ease-in-out infinite}
+@keyframes dashflow{to{stroke-dashoffset:-32}}
+@keyframes coilpulse{0%,100%{opacity:.55}50%{opacity:.95}}
+@media (min-width:960px){
+  .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:52px;padding-top:78px;padding-bottom:84px}
+  .hero-sub{font-size:16.5px}
+  .diagram-card{padding:16px 16px 18px}
+}
+
+/* ---------- Sections ---------- */
+.section{padding:68px 0;scroll-margin-top:68px}
+.section-alt{background:var(--fill-2)}
+@media (min-width:900px){.section{padding:100px 0;scroll-margin-top:74px}}
+.section-head{max-width:740px;margin-bottom:36px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13px;font-weight:800;color:var(--amber-strong);letter-spacing:.01em}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor}
+.section-title{font-size:clamp(1.62rem,5.6vw,2.45rem);line-height:1.24;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
+.section-lead{margin-top:13px;font-size:15px;line-height:1.72;color:var(--quiet)}
+@media (min-width:900px){.section-lead{font-size:16px}}
+
+/* ---------- Strengths ---------- */
+.strength-grid{display:grid;gap:14px}
+.strength-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 22px 26px;min-width:0}
+.strength-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.strength-icon{width:44px;height:44px;color:var(--amber-strong)}
+.strength-num{font-size:12.5px;font-weight:800;color:var(--faint);letter-spacing:.08em}
+.strength-card h3{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.35;text-wrap:balance}
+.strength-card p{margin-top:9px;font-size:14.5px;line-height:1.72;color:var(--quiet)}
+.strength-tag{display:inline-flex;margin-top:17px;padding:5px 11px;border-radius:999px;background:var(--fill);font-size:12px;font-weight:700;color:var(--quiet);letter-spacing:-.01em}
+@media (min-width:840px){
+  .strength-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .strength-card{padding:28px 26px 30px}
+}
+
+/* ---------- Lineup ---------- */
+.lineup-shell{
+  display:grid;gap:14px;min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:14px;
+}
+.lineup-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.cap-tab{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;
+  min-height:76px;padding:11px 14px;border:0;border-radius:16px;
+  background:var(--fill);color:var(--text);text-align:left;
+  transition:transform .12s ease-out,background-color .15s,color .15s;
+}
+.cap-tab:active{transform:scale(.97)}
+.cap-kw{font-size:1.45rem;font-weight:800;letter-spacing:-.045em;line-height:1.15}
+.cap-kw small{font-size:.68em;font-weight:700;margin-left:1px;letter-spacing:-.02em}
+.cap-kw-wide{font-size:1.18rem;letter-spacing:-.04em}
+.cap-name{font-size:12px;font-weight:700;color:var(--quiet);letter-spacing:-.01em}
+.cap-tab.is-active{background:var(--navy-900);color:#fff}
+.cap-tab.is-active .cap-kw{color:var(--amber)}
+.cap-tab.is-active .cap-name{color:#B9C7D8}
+@media (prefers-color-scheme: dark){
+  .cap-tab.is-active{background:var(--amber);color:#07101E}
+  .cap-tab.is-active .cap-kw{color:#07101E}
+  .cap-tab.is-active .cap-name{color:rgba(7,16,30,.74)}
+}
+.cap-panel{min-width:0;padding:10px 4px 4px}
+.cap-head{display:flex;flex-direction:column;gap:15px}
+.cap-tier{margin-bottom:3px;font-size:12.5px;font-weight:800;color:var(--amber-strong);letter-spacing:-.01em}
+.cap-title{font-size:clamp(1.35rem,4.8vw,1.8rem);font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.cap-duty{flex:0 0 auto;background:var(--fill);border-radius:18px;padding:13px 16px;min-width:196px;max-width:100%}
+.cap-duty-label{display:block;font-size:11.5px;font-weight:600;color:var(--quiet)}
+.cap-duty strong{display:block;font-size:clamp(1.65rem,6vw,2.05rem);font-weight:800;letter-spacing:-.045em;line-height:1.22}
+.cap-duty strong small{font-size:.48em;font-weight:700;margin-left:3px;letter-spacing:-.02em;color:var(--quiet)}
+.cap-duty-note{display:block;margin-top:1px;font-size:11px;color:var(--quiet);line-height:1.45}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+.spec-grid div{background:var(--fill);border-radius:14px;padding:11px 13px;min-width:0}
+.spec-grid dt{font-size:11px;font-weight:600;color:var(--quiet);line-height:1.4}
+.spec-grid dd{margin-top:2px;font-size:13.5px;font-weight:800;letter-spacing:-.025em;line-height:1.4}
+.cap-use{margin-top:20px}
+.cap-use h4{font-size:12.5px;font-weight:800;color:var(--quiet);letter-spacing:-.01em}
+.cap-use p{margin-top:4px;font-size:14.5px;font-weight:700;line-height:1.6}
+.cap-note{margin-top:7px;font-size:13px;color:var(--quiet);line-height:1.65}
+@media (min-width:560px){
+  .spec-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cap-head{flex-direction:row;justify-content:space-between;align-items:flex-start;gap:20px}
+}
+@media (min-width:920px){
+  .lineup-shell{grid-template-columns:264px minmax(0,1fr);gap:28px;padding:22px}
+  .lineup-tabs{grid-template-columns:1fr;align-content:start;gap:9px}
+  .cap-tab{min-height:80px;padding:13px 18px}
+  .cap-kw{font-size:1.55rem}
+  .cap-kw-wide{font-size:1.3rem}
+  .cap-panel{padding:4px 8px 6px 2px}
+}
+.lineup-meta{margin-top:18px;display:grid;gap:12px}
+.notice{display:flex;gap:11px;padding:15px 17px;border-radius:18px;background:var(--amber-soft);font-size:13.5px;line-height:1.68;color:var(--text)}
+.notice svg{flex:0 0 auto;width:22px;height:22px;color:var(--amber-strong);margin-top:1px}
+.notice strong{font-weight:800}
+.fineprint{font-size:12px;line-height:1.65;color:var(--quiet);padding:0 2px}
+
+/* ---------- Calculator ---------- */
+.section-calc{
+  background:
+    radial-gradient(820px 480px at 92% 0%,rgba(245,165,36,.15),transparent 62%),
+    linear-gradient(180deg,#071223 0%,#0A1A30 100%);
+  color:var(--on-navy);
+}
+.section-calc .eyebrow{color:var(--amber)}
+.section-calc .section-title{color:#fff}
+.section-calc .section-lead{color:#B4C2D4}
+.calc-head{max-width:760px}
+.calc-card{
+  display:grid;gap:24px;min-width:0;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--radius-lg);padding:18px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+@media (min-width:640px){.calc-card{padding:28px}}
+@media (min-width:980px){.calc-card{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:34px;padding:32px;align-items:start}}
+.calc-controls{display:grid;gap:23px;min-width:0}
+.field-group{border:0;margin:0;padding:0;min-width:0}
+.field-group legend{padding:0;margin-bottom:9px;font-size:14px;font-weight:800;color:#EAF1F9;letter-spacing:-.02em}
+.chip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chip-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt-chip{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:52px;padding:7px 6px;border-radius:14px;border:1.5px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.055);color:#DCE6F2;font-size:13.5px;font-weight:700;line-height:1.3;text-align:center;letter-spacing:-.02em;
+  transition:transform .12s ease-out,background-color .15s,color .15s,border-color .15s;
+}
+.opt-chip small{font-size:10.5px;font-weight:500;color:#93A5BB;letter-spacing:-.01em;line-height:1.3}
+.opt-chip:hover{background:rgba(255,255,255,.09)}
+.opt-chip:active{transform:scale(.97)}
+.opt-chip.is-active{background:var(--amber);border-color:var(--amber);color:#07101E}
+.opt-chip.is-active small{color:rgba(7,16,30,.74)}
+.field-hint{margin-top:8px;font-size:12.5px;color:#93A5BB;line-height:1.5}
+.range-head{display:flex;justify-content:flex-end;margin-bottom:0}
+.range-value{display:inline-flex;align-items:baseline;gap:4px;font-weight:800;font-size:2rem;letter-spacing:-.045em;line-height:1.15;color:var(--amber)}
+.range-value small{font-size:.5em;font-weight:600;color:#A9B7C9;letter-spacing:-.01em}
+.calc-card input[type="range"]{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:44px;margin:0;background:transparent;cursor:pointer;--pct:31%;
+}
+.calc-card input[type="range"]::-webkit-slider-runnable-track{
+  height:8px;border-radius:999px;
+  background:linear-gradient(90deg,#F5A524 0%,#F5A524 var(--pct),rgba(255,255,255,.16) var(--pct),rgba(255,255,255,.16) 100%);
+}
+.calc-card input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:28px;height:28px;margin-top:-10px;border-radius:50%;
+  background:#fff;border:4px solid #F5A524;box-shadow:0 3px 12px rgba(0,0,0,.35);
+}
+.calc-card input[type="range"]::-moz-range-track{height:8px;border-radius:999px;background:rgba(255,255,255,.16)}
+.calc-card input[type="range"]::-moz-range-progress{height:8px;border-radius:999px;background:#F5A524}
+.calc-card input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #F5A524;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+.range-scale{display:flex;justify-content:space-between;font-size:11.5px;color:#8FA2B8;margin-top:-4px}
+.calc-results{min-width:0;display:grid;gap:14px}
+.result-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:20px 18px 22px}
+@media (min-width:640px){.result-card{padding:24px 24px 26px}}
+.result-label{font-size:13.5px;font-weight:600;color:#A9B7C9}
+.result-main{display:flex;align-items:baseline;gap:5px;margin-top:3px;color:var(--amber);line-height:1.1;flex-wrap:wrap}
+.result-main strong{font-size:clamp(2.15rem,9.6vw,2.95rem);font-weight:800;letter-spacing:-.045em}
+.result-main span{font-size:1.2rem;font-weight:700}
+.result-sub{margin-top:7px;font-size:13.5px;color:#BCC9D9}
+.result-sub strong{color:#fff;font-weight:800}
+.compare{margin-top:20px;display:grid;gap:13px}
+.compare-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:#BCC9D9;line-height:1.4}
+.compare-top span{min-width:0}
+.compare-top em{font-style:normal;font-size:11px;color:#8FA2B8;margin-left:3px;white-space:nowrap}
+.compare-top strong{font-size:14px;color:#fff;font-weight:700;white-space:nowrap}
+.bar{height:9px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}
+.bar-fill{display:block;height:100%;border-radius:999px;transition:width .4s cubic-bezier(.2,.7,.2,1);min-width:6px}
+.bar-ih{background:var(--amber)}
+.bar-cur{background:#7C92AD}
+.result-reco{margin-top:18px;padding:11px 13px;border-radius:13px;background:rgba(245,165,36,.11);color:#F3E2C2;font-size:12.5px;line-height:1.55}
+.result-reco strong{color:var(--amber);font-weight:800}
+.calc-cta{width:100%}
+.assumptions{border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);padding:0 14px}
+.assumptions summary{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:48px;cursor:pointer;list-style:none;
+  font-size:13px;font-weight:700;color:#DCE6F2;letter-spacing:-.01em;
+}
+.assumptions summary::-webkit-details-marker{display:none}
+.assumptions summary::after{content:"";width:8px;height:8px;border-right:1.8px solid #A9B7C9;border-bottom:1.8px solid #A9B7C9;transform:rotate(45deg);margin-top:-4px;transition:transform .15s;flex:0 0 auto}
+.assumptions[open] summary::after{transform:rotate(-135deg);margin-top:3px}
+.assumptions ul{display:grid;gap:5px;padding:0 0 14px 14px;list-style:disc;font-size:12px;line-height:1.6;color:#9FB0C4}
+.assumptions li::marker{color:#F5A524}
+.calc-warn{font-size:12px;line-height:1.6;color:#93A5BB;padding:0 2px}
+
+/* ---------- Process ---------- */
+.process-list{display:grid;gap:13px}
+.process-list li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px 24px;min-width:0}
+.step-num{display:block;margin-bottom:12px;font-size:12.5px;font-weight:800;color:var(--amber-strong);letter-spacing:.08em}
+.process-list h3{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+.process-list p{margin-top:7px;font-size:13.5px;line-height:1.68;color:var(--quiet)}
+@media (min-width:720px){.process-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media (min-width:1020px){.process-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+
+/* ---------- Quote ---------- */
+.quote-layout{display:grid;gap:30px;min-width:0}
+.quote-head{margin-bottom:0}
+.quote-points{display:grid;gap:9px;margin-top:22px}
+.quote-points li{display:flex;gap:9px;align-items:flex-start;font-size:14px;font-weight:600;line-height:1.55}
+.quote-points svg{flex:0 0 auto;width:20px;height:20px;color:var(--amber-strong);margin-top:1px}
+.quote-form{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:18px;min-width:0;
+}
+@media (min-width:600px){.quote-form{padding:26px}}
+.quote-form.is-flash{animation:formflash 1.2s ease-out}
+@keyframes formflash{0%{box-shadow:0 0 0 0 rgba(245,165,36,.6)}100%{box-shadow:0 0 0 16px rgba(245,165,36,0)}}
+.form-grid{display:grid;gap:15px}
+@media (min-width:600px){.form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 14px}}
+.form-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.form-field label{font-size:13.5px;font-weight:700;letter-spacing:-.02em}
+.form-field input,.form-field select{
+  width:100%;height:52px;padding:0 15px;border-radius:14px;
+  border:2px solid transparent;background:var(--fill);color:var(--text);
+  font-size:16px;font-weight:500;appearance:none;-webkit-appearance:none;
+  transition:border-color .15s,background-color .15s;
+}
+.form-field input::placeholder{color:var(--faint);font-weight:400;font-size:14.5px}
+.form-field input:hover,.form-field select:hover{background:var(--fill-2)}
+.form-field input:focus,.form-field select:focus{outline:none;border-color:var(--amber-strong);background:var(--card)}
+.select-wrap{position:relative}
+.select-wrap select{padding-right:42px;cursor:pointer}
+.select-chevron{position:absolute;right:15px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--quiet);pointer-events:none}
+.form-actions{display:grid;gap:10px;margin-top:21px}
+@media (min-width:560px){.form-actions{grid-template-columns:1fr 1fr}}
+.form-status{margin-top:14px;font-size:12.5px;line-height:1.65;color:var(--quiet)}
+.form-status.is-error{color:var(--danger);font-weight:700}
+.form-note{margin-top:6px;font-size:11.5px;line-height:1.6;color:var(--faint)}
+.mail-fallback{margin-top:14px;padding:14px;border-radius:16px;background:var(--fill);min-width:0}
+.mail-fallback-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.mail-fallback-head strong{font-size:13px;font-weight:800;letter-spacing:-.02em}
+.mail-fallback-hint{font-size:12px;line-height:1.6;color:var(--quiet);margin-bottom:9px}
+.mail-fallback-hint strong{color:var(--text);font-weight:800;overflow-wrap:anywhere}
+.copy-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 14px;border:0;border-radius:12px;
+  background:var(--navy-900);color:#fff;font-size:12.5px;font-weight:800;
+  transition:transform .12s ease-out,filter .15s;
+}
+@media (prefers-color-scheme: dark){.copy-btn{background:var(--amber);color:#07101E}}
+.copy-btn:active{transform:scale(.97)}
+.mail-fallback textarea{
+  display:block;width:100%;min-height:132px;padding:12px 13px;border:2px solid transparent;border-radius:12px;
+  background:var(--card);color:var(--text);font-size:13px;line-height:1.6;font-family:inherit;resize:vertical;
+  -webkit-user-select:text;user-select:text;
+}
+.mail-fallback textarea:focus{outline:none;border-color:var(--amber-strong)}
+@media (min-width:980px){
+  .quote-layout{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:52px;align-items:start}
+}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#060F1C;color:#A9B7C9;border-top:1px solid rgba(255,255,255,.06);padding:38px 0 calc(34px + env(safe-area-inset-bottom))}
+.footer-inner{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.footer-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:14.5px;letter-spacing:-.02em}
+.footer-brand .brand-mark{width:30px;height:30px}
+.footer-line{font-size:13.5px;line-height:1.7;color:#C8D4E4;letter-spacing:-.01em}
+.footer-line a{color:var(--amber);font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.footer-copy{font-size:11.5px;color:#7F91A8}
+@media (min-width:820px){
+  .footer-inner{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px}
+  .footer-line{text-align:center}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3.2 19 6.1v5.1c0 4.3-2.8 7.6-7 9.1-4.2-1.5-7-4.8-7-9.1V6.1l7-2.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="m8.7 11.9 2.3 2.3 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-separate" viewBox="0 0 24 24">
+      <path d="M7.8 3.8c2.3 1.8 3.5 3.4 3.5 5.3a3.5 3.5 0 0 1-7 0c0-1.9 1.2-3.5 3.5-5.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="m17.6 3.4-3.4 5.6h3l-1.7 6.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12.4 15.4v4.8M7.6 19.5h9.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24">
+      <path d="M4.2 16.4a7.8 7.8 0 1 1 15.6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="m12 14.2 4.2-4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="12" cy="14.2" r="1.5" fill="currentColor"/>
+      <path d="M7.6 19.4h8.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 11v5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="12" cy="7.7" r="1.1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.6 4.4 4.4L19 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="IH 보일러 기술중개 홈으로">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#F5A524"/>
+        <path d="M7 11.5c3-4 6 4 9 0s6 4 9 0" fill="none" stroke="#07101E" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M7 17.5c3-4 6 4 9 0s6 4 9 0" fill="none" stroke="#07101E" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M9.5 23.5h13" fill="none" stroke="#07101E" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span>IH 보일러 기술중개<small>산업용 유도가열 온수보일러</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 섹션">
+      <a href="#strengths">핵심 강점</a>
+      <a href="#lineup">제품 라인업</a>
+      <a href="#calculator">절감 계산기</a>
+      <a href="#quote">견적 문의</a>
+    </nav>
+    <a class="header-cta" href="#quote">무료 견적 문의</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-grid container">
+      <div class="hero-copy">
+        <p class="hero-tag"><span class="pulse-dot" aria-hidden="true"></span>IH 산업용 온수보일러 · 30~800kW</p>
+        <h1 id="hero-title">전열봉 스케일 고장 없는 <span class="hl">전자기 유도(IH)</span> 산업용 온수보일러</h1>
+        <p class="hero-sub">물과 전기를 완전히 분리한 비접촉 유도가열 · 플랜트 배관/시운전 전문 엔지니어 직접 사양 설계 및 설치 지원</p>
+        <div class="hero-actions">
+          <a class="btn btn-amber" href="#calculator">절감액 계산해 보기 <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a class="btn btn-ghost-light" href="#lineup">용량별 라인업 보기</a>
+        </div>
+        <dl class="hero-specs">
+          <div><dt>실측 열효율</dt><dd>98%+</dd></div>
+          <div><dt>온도 제어</dt><dd>±0.3℃</dd></div>
+          <div><dt>전원 사양</dt><dd>380V · 60Hz</dd></div>
+          <div><dt>보호 등급</dt><dd>IP54</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-visual">
+        <figure class="diagram-card">
+          <svg viewBox="0 0 480 400" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">IH 유도가열 보일러 단면 개념도</title>
+            <desc id="diagram-desc">바깥쪽 IH 유도 코일이 금속 발열체를 비접촉으로 가열하고, 발열체 안쪽 통수부의 물이 전기와 분리된 채 데워지는 구조.</desc>
+            <defs>
+              <linearGradient id="gShell" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#36557A"/>
+                <stop offset=".48" stop-color="#1C3350"/>
+                <stop offset="1" stop-color="#0F2238"/>
+              </linearGradient>
+              <linearGradient id="gWater" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#0EA5E9"/>
+                <stop offset=".55" stop-color="#38BDF8"/>
+                <stop offset="1" stop-color="#F5A524"/>
+              </linearGradient>
+              <radialGradient id="gGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#F5A524" stop-opacity=".34"/>
+                <stop offset="1" stop-color="#F5A524" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="fBlur" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="9"/>
+              </filter>
+            </defs>
+
+            <circle cx="240" cy="205" r="168" fill="url(#gGlow)"/>
+            <circle cx="240" cy="205" r="146" fill="none" stroke="rgba(255,255,255,.09)" stroke-dasharray="4 10"/>
+            <circle cx="240" cy="205" r="108" fill="none" stroke="rgba(255,255,255,.055)"/>
+
+            <ellipse class="coil-glow" cx="240" cy="205" rx="92" ry="76" fill="none" stroke="#F5A524" stroke-width="28" opacity=".6" filter="url(#fBlur)"/>
+
+            <!-- heating element / shell -->
+            <rect x="48" y="152" width="384" height="106" rx="53" fill="url(#gShell)" stroke="#41618A" stroke-width="1.5"/>
+            <rect x="68" y="166" width="344" height="78" rx="39" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1.5"/>
+
+            <!-- water channel -->
+            <rect x="88" y="180" width="304" height="50" rx="25" fill="#07101E" opacity=".55"/>
+            <rect x="92" y="184" width="296" height="42" rx="21" fill="url(#gWater)" opacity=".95"/>
+            <path class="flow" d="M112 205h256" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 14"/>
+
+            <!-- induction coils -->
+            <g>
+              <ellipse cx="168" cy="205" rx="16" ry="72" fill="none" stroke="#B8680D" stroke-width="7"/>
+              <ellipse cx="168" cy="205" rx="16" ry="72" fill="none" stroke="#F5A524" stroke-width="3.2"/>
+              <ellipse cx="216" cy="205" rx="16" ry="72" fill="none" stroke="#B8680D" stroke-width="7"/>
+              <ellipse cx="216" cy="205" rx="16" ry="72" fill="none" stroke="#F5A524" stroke-width="3.2"/>
+              <ellipse cx="264" cy="205" rx="16" ry="72" fill="none" stroke="#B8680D" stroke-width="7"/>
+              <ellipse cx="264" cy="205" rx="16" ry="72" fill="none" stroke="#F5A524" stroke-width="3.2"/>
+              <ellipse cx="312" cy="205" rx="16" ry="72" fill="none" stroke="#B8680D" stroke-width="7"/>
+              <ellipse cx="312" cy="205" rx="16" ry="72" fill="none" stroke="#F5A524" stroke-width="3.2"/>
+            </g>
+
+            <!-- inlet / outlet -->
+            <path d="M23 205h17" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="m34 199 7 6-7 6" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="24" y="140" font-size="14" font-weight="600" fill="#7DD3FC">냉수 입구</text>
+            <path d="M440 205h17" fill="none" stroke="#F5A524" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="m451 199 7 6-7 6" fill="none" stroke="#F5A524" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="456" y="140" font-size="14" font-weight="600" fill="#FBBF24" text-anchor="end">온수 출구</text>
+
+            <!-- callouts -->
+            <text x="240" y="62" font-size="19" font-weight="800" fill="#FBBF24" text-anchor="middle">IH 유도 코일</text>
+            <text x="240" y="85" font-size="14.5" font-weight="500" fill="#A9B7C9" text-anchor="middle">전기 · 물 비접촉 가열</text>
+            <path d="M240 97v28" fill="none" stroke="#F5A524" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <circle cx="240" cy="133" r="3.5" fill="#F5A524"/>
+
+            <text x="240" y="316" font-size="18" font-weight="800" fill="#EAF1F9" text-anchor="middle">발열체 · 탄소강 / SUS304</text>
+            <text x="240" y="338" font-size="14.5" font-weight="500" fill="#A9B7C9" text-anchor="middle">통수부의 물과 전기를 분리한 구조</text>
+            <path d="M240 268v22" fill="none" stroke="#8FA6C2" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <circle cx="240" cy="264" r="3.5" fill="#8FA6C2"/>
+          </svg>
+          <figcaption>비접촉 유도가열 단면 개념도 · 실제 구조는 사양에 따라 달라질 수 있습니다</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STRENGTHS ================= -->
+  <section class="section" id="strengths" aria-labelledby="strengths-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">핵심 강점</span>
+        <h2 class="section-title" id="strengths-title">전열봉 보일러의 고장 원인을 구조부터 없앴습니다</h2>
+        <p class="section-lead">히터가 물에 직접 잠기는 기존 전열봉 방식과 달리, IH는 코일의 자기장으로 금속 발열체를 비접촉으로 가열합니다.</p>
+      </div>
+      <div class="strength-grid">
+        <article class="strength-card">
+          <div class="strength-top">
+            <svg class="strength-icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+            <span class="strength-num">01</span>
+          </div>
+          <h3>스케일·부식 고장 제로</h3>
+          <p>전열봉이 물에 직접 잠기지 않는 비접촉 유도가열 구조입니다. 스케일과 부식으로 인한 히터 고장, 잦은 세척·교체 부담을 줄입니다.</p>
+          <span class="strength-tag">전열봉 직접 침수 없음</span>
+        </article>
+        <article class="strength-card">
+          <div class="strength-top">
+            <svg class="strength-icon" aria-hidden="true"><use href="#i-separate"></use></svg>
+            <span class="strength-num">02</span>
+          </div>
+          <h3>물·전기 완전 분리</h3>
+          <p>발열체와 통수부를 분리한 구조로 누전·화재 위험을 대폭 감소시킵니다. 현장의 접지·차단기·배관 조건에 맞춰 안전 사양을 함께 설계합니다.</p>
+          <span class="strength-tag">누전·화재 위험 대폭 감소</span>
+        </article>
+        <article class="strength-card">
+          <div class="strength-top">
+            <svg class="strength-icon" aria-hidden="true"><use href="#i-gauge"></use></svg>
+            <span class="strength-num">03</span>
+          </div>
+          <h3>98%+ 실측 열효율 · 380V 60Hz</h3>
+          <p>한국 3상 380V 60Hz 전원에 맞춘 맞춤 사양입니다. 인피니언 IGBT와 PLC 제어로 부하가 변해도 설정 온도를 안정적으로 유지합니다.</p>
+          <span class="strength-tag">한국 3상 380V 60Hz 맞춤</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LINEUP ================= -->
+  <section class="section section-alt" id="lineup" aria-labelledby="lineup-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">제품 라인업</span>
+        <h2 class="section-title" id="lineup-title">30kW부터 800kW까지, 현장에 맞는 용량 선택</h2>
+        <p class="section-lead">용량을 선택하면 시간당 가열 능력과 주요 사양, 추천 적용처를 바로 확인할 수 있습니다. 모든 모델은 한국 3상 380V 60Hz 사양을 기준으로 설계합니다.</p>
+      </div>
+
+      <div class="lineup-shell">
+        <div class="lineup-tabs" role="tablist" aria-label="용량 선택">
+          <button class="cap-tab" role="tab" id="tab-30" aria-selected="false" aria-controls="panel-30" data-cap="30" tabindex="-1" type="button">
+            <span class="cap-kw">30<small>kW</small></span><span class="cap-name">소형</span>
+          </button>
+          <button class="cap-tab" role="tab" id="tab-60" aria-selected="false" aria-controls="panel-60" data-cap="60" tabindex="-1" type="button">
+            <span class="cap-kw">60<small>kW</small></span><span class="cap-name">중형</span>
+          </button>
+          <button class="cap-tab is-active" role="tab" id="tab-100" aria-selected="true" aria-controls="panel-100" data-cap="100" tabindex="0" type="button">
+            <span class="cap-kw">100<small>kW</small></span><span class="cap-name">산업용</span>
+          </button>
+          <button class="cap-tab" role="tab" id="tab-200" aria-selected="false" aria-controls="panel-200" data-cap="200" tabindex="-1" type="button">
+            <span class="cap-kw cap-kw-wide">200~800<small>kW</small></span><span class="cap-name">대형</span>
+          </button>
+        </div>
+
+        <div class="cap-panels">
+          <article class="cap-panel" id="panel-30" data-panel="30" role="tabpanel" aria-labelledby="tab-30" hidden>
+            <header class="cap-head">
+              <div>
+                <p class="cap-tier">소형 · 컴팩트 일체형</p>
+                <h3 class="cap-title">30kW 유도가열 온수보일러</h3>
+              </div>
+              <div class="cap-duty">
+                <span class="cap-duty-label">시간당 온수 가열량</span>
+                <strong>0.5~1.5<small>톤/h</small></strong>
+                <span class="cap-duty-note">ΔT 20~50℃ · 직수/순환형 기준</span>
+              </div>
+            </header>
+            <dl class="spec-grid">
+              <div><dt>정격 출력</dt><dd>30 kW</dd></div>
+              <div><dt>발열체</dt><dd>탄소강 · SUS304</dd></div>
+              <div><dt>전력 변환</dt><dd>인피니언 IGBT</dd></div>
+              <div><dt>제어 방식</dt><dd>PLC + HMI (±0.3℃)</dd></div>
+              <div><dt>보호 등급</dt><dd>IP54</dd></div>
+              <div><dt>전원 사양</dt><dd>3상 380V / 60Hz</dd></div>
+            </dl>
+            <div class="cap-use">
+              <h4>추천 적용처</h4>
+              <p>소형 세차장 1~2베이, 소형 숙소·식당, 개인 사우나, 소규모 세척수 가열</p>
+              <p class="cap-note">기계실이나 벽면 공간이 좁은 현장에 맞춘 컴팩트 구성입니다.</p>
+            </div>
+          </article>
+
+          <article class="cap-panel" id="panel-60" data-panel="60" role="tabpanel" aria-labelledby="tab-60" hidden>
+            <header class="cap-head">
+              <div>
+                <p class="cap-tier">중형 · 상업용</p>
+                <h3 class="cap-title">60kW 유도가열 온수보일러</h3>
+              </div>
+              <div class="cap-duty">
+                <span class="cap-duty-label">시간당 온수 가열량</span>
+                <strong>1.0~3.0<small>톤/h</small></strong>
+                <span class="cap-duty-note">ΔT 20~50℃ · 직수/순환형 기준</span>
+              </div>
+            </header>
+            <dl class="spec-grid">
+              <div><dt>정격 출력</dt><dd>60 kW</dd></div>
+              <div><dt>발열체</dt><dd>탄소강 · SUS304</dd></div>
+              <div><dt>전력 변환</dt><dd>인피니언 IGBT</dd></div>
+              <div><dt>제어 방식</dt><dd>PLC + HMI (±0.3℃)</dd></div>
+              <div><dt>보호 등급</dt><dd>IP54</dd></div>
+              <div><dt>전원 사양</dt><dd>3상 380V / 60Hz</dd></div>
+            </dl>
+            <div class="cap-use">
+              <h4>추천 적용처</h4>
+              <p>목욕탕·수영장 보조 가열, 소규모 공장 세척수, 기숙사·다가구, 축산 온수</p>
+              <p class="cap-note">상업용 온수 부하에 맞춘 균형형 용량으로, 예열과 순환 운전을 함께 설계할 수 있습니다.</p>
+            </div>
+          </article>
+
+          <article class="cap-panel" id="panel-100" data-panel="100" role="tabpanel" aria-labelledby="tab-100">
+            <header class="cap-head">
+              <div>
+                <p class="cap-tier">산업용 · 주력 표준</p>
+                <h3 class="cap-title">100kW 유도가열 온수보일러</h3>
+              </div>
+              <div class="cap-duty">
+                <span class="cap-duty-label">시간당 온수 가열량</span>
+                <strong>1.7~5.0<small>톤/h</small></strong>
+                <span class="cap-duty-note">ΔT 20~50℃ · 직수/순환형 기준</span>
+              </div>
+            </header>
+            <dl class="spec-grid">
+              <div><dt>정격 출력</dt><dd>100 kW</dd></div>
+              <div><dt>발열체</dt><dd>탄소강 · SUS304</dd></div>
+              <div><dt>전력 변환</dt><dd>인피니언 IGBT</dd></div>
+              <div><dt>제어 방식</dt><dd>PLC + HMI (±0.3℃)</dd></div>
+              <div><dt>보호 등급</dt><dd>IP54</dd></div>
+              <div><dt>전원 사양</dt><dd>3상 380V / 60Hz</dd></div>
+            </dl>
+            <div class="cap-use">
+              <h4>추천 적용처</h4>
+              <p>공장 공정수·세척수, 다중 베이 세차장, 양식장·축사, 수영장 본체 가열</p>
+              <p class="cap-note">연속 가동 부하와 피크 부하를 함께 커버하는 주력 용량입니다.</p>
+            </div>
+          </article>
+
+          <article class="cap-panel" id="panel-200" data-panel="200" role="tabpanel" aria-labelledby="tab-200" hidden>
+            <header class="cap-head">
+              <div>
+                <p class="cap-tier">대형 · 모듈 구성</p>
+                <h3 class="cap-title">200~800kW 유도가열 온수보일러</h3>
+              </div>
+              <div class="cap-duty">
+                <span class="cap-duty-label">시간당 온수 가열량</span>
+                <strong>3.4~40<small>톤/h</small></strong>
+                <span class="cap-duty-note">ΔT 20~50℃ · 직수/순환형 기준</span>
+              </div>
+            </header>
+            <dl class="spec-grid">
+              <div><dt>정격 출력</dt><dd>200~800 kW (모듈)</dd></div>
+              <div><dt>발열체</dt><dd>탄소강 · SUS304</dd></div>
+              <div><dt>전력 변환</dt><dd>인피니언 IGBT</dd></div>
+              <div><dt>제어 방식</dt><dd>PLC + HMI (±0.3℃)</dd></div>
+              <div><dt>보호 등급</dt><dd>IP54</dd></div>
+              <div><dt>전원 사양</dt><dd>3상 380V / 60Hz</dd></div>
+            </dl>
+            <div class="cap-use">
+              <h4>추천 적용처</h4>
+              <p>대형 플랜트 공정수, 지역 난방·대형 수영장, 대용량 축사·양식장, 복수 설비 통합 가열</p>
+              <p class="cap-note">모듈 병렬 구성으로 증설과 예비 운전에 대응하며, 현장 부하 패턴에 맞춰 대수를 조합합니다.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="lineup-meta">
+        <div class="notice">
+          <svg aria-hidden="true"><use href="#i-info"></use></svg>
+          <p><strong>현재 해외 우수 제조사 3곳 정식 FOB/CIF 견적 회신 반영 예정 (국내 현장 설치·시운전·KC 확인 별도 협의).</strong> 위 사양은 제조사 공개 카탈로그를 기준으로 정리한 초안이며, 확정 견적 단계에서 최종 사양서와 인증 자료를 함께 안내드립니다.</p>
+        </div>
+        <p class="fineprint">※ 가열량은 입수 15℃ 기준 ΔT 20~50℃, 직수·순환형 조건을 전제로 한 환산치입니다. 실제 온수 생산량은 입수 온도, 설정 온도, 배관 손실, 가동 방식에 따라 달라집니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CALCULATOR ================= -->
+  <section class="section section-calc" id="calculator" aria-labelledby="calc-title">
+    <div class="container">
+      <div class="section-head calc-head">
+        <span class="eyebrow">연료비 절감 계산기</span>
+        <h2 class="section-title" id="calc-title">지금 쓰는 열원, IH로 바꾸면 얼마가 절약될까요?</h2>
+        <p class="section-lead">업종과 일일 온수 사용량, 현재 열원을 선택하면 예상 월간 열원비와 연간 절감액을 바로 계산해 드립니다.</p>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-controls">
+          <fieldset class="field-group">
+            <legend>업종</legend>
+            <div class="chip-grid" id="industryChips">
+              <button type="button" class="opt-chip is-active" data-industry="carwash" aria-pressed="true">세차장</button>
+              <button type="button" class="opt-chip" data-industry="bath" aria-pressed="false">목욕탕·수영장</button>
+              <button type="button" class="opt-chip" data-industry="farm" aria-pressed="false">양식장·축사</button>
+              <button type="button" class="opt-chip" data-industry="factory" aria-pressed="false">공장·기숙사</button>
+            </div>
+            <p class="field-hint" id="industryHint">가정: 입수 15℃ → 온수 45℃ (ΔT 30℃)</p>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>일일 온수 사용량</legend>
+            <div class="range-head">
+              <output class="range-value" id="usageOut" for="usageRange">10<small>톤 / 일</small></output>
+            </div>
+            <input type="range" id="usageRange" min="1" max="30" step="1" value="10" aria-label="일일 온수 사용량 (톤)">
+            <div class="range-scale" aria-hidden="true"><span>1톤</span><span>15톤</span><span>30톤</span></div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>현재 열원</legend>
+            <div class="chip-grid chip-grid-3" id="sourceChips">
+              <button type="button" class="opt-chip is-active" data-source="kerosene" aria-pressed="true">등유<small>1,600원/L</small></button>
+              <button type="button" class="opt-chip" data-source="lpg" aria-pressed="false">LPG<small>1,600원/kg</small></button>
+              <button type="button" class="opt-chip" data-source="rod" aria-pressed="false">구형 전열봉<small>효율 80% 가정</small></button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="calc-results">
+          <div class="result-card">
+            <p class="result-label">예상 월간 절감액</p>
+            <p class="result-main" aria-live="polite" aria-atomic="true"><strong id="savingsMonth">609,681</strong><span>원</span></p>
+            <p class="result-sub">연간 약 <strong id="savingsYear">7,316,177</strong>원 절감 추정</p>
+
+            <div class="compare">
+              <div class="compare-row">
+                <div class="compare-top"><span>IH 유도가열<em>효율 98%</em></span><strong id="ihCost">1,418,214원</strong></div>
+                <div class="bar"><span class="bar-fill bar-ih" id="ihBar"></span></div>
+              </div>
+              <div class="compare-row">
+                <div class="compare-top"><span id="curName">현재 열원 · 등유<em>효율 85%</em></span><strong id="curCost">2,027,896원</strong></div>
+                <div class="bar"><span class="bar-fill bar-cur" id="curBar"></span></div>
+              </div>
+            </div>
+
+            <p class="result-reco" id="recoText">일 10시간 가동 기준 약 36kW · <strong>60kW 모델</strong> 권장</p>
+          </div>
+
+          <button type="button" class="btn btn-amber calc-cta" id="sendToQuote">이 조건으로 견적 문의하기 <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+
+          <details class="assumptions">
+            <summary>계산 기준 보기</summary>
+            <ul>
+              <li>열량: 온수 1톤을 1℃ 올리는 데 약 1.16kWh (물 비열 4.18kJ/kg·℃ 기준)</li>
+              <li>업종별 가정: 세차장 ΔT 30℃ · 목욕탕·수영장 45℃ · 양식장·축사 20℃ · 공장·기숙사 40℃ (입수 15℃ 기준)</li>
+              <li>IH 유도가열 열효율 98% · 전력 133원/kWh 가정 (일반용 평균, 계약종별·계절·시간대에 따라 다름)</li>
+              <li>등유 1,600원/L · 9.7kWh/L · 효율 85% / LPG 1,600원/kg · 12.8kWh/kg · 효율 85% (배달비·마진 일부 반영 가정)</li>
+              <li>구형 전열봉 효율 80% 가정 (스케일·노후에 따른 효율 저하 반영) · 월 30일 기준</li>
+              <li>연료 단가는 2026년 12월 기준 오피넷 실내등유 약 1,550원/L 등을 참고한 가정치입니다.</li>
+            </ul>
+          </details>
+          <p class="calc-warn">※ 실제 요금은 계약전력·가동시간에 따라 달라집니다. 본 계산 결과는 참고용 추정치이며 확정 견적을 대신하지 않습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="section process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">진행 절차</span>
+        <h2 class="section-title" id="process-title">현장 조건 확인부터 설치·시운전까지 함께합니다</h2>
+        <p class="section-lead">플랜트 배관과 시운전 경험을 가진 엔지니어가 직접 조건을 확인하고, 해외 제조사 견적과 현장 사양을 맞춰 드립니다.</p>
+      </div>
+      <ol class="process-list">
+        <li>
+          <span class="step-num">01</span>
+          <h3>현장 조건 확인</h3>
+          <p>일일 온수량, 입수·설정 온도, 가동 시간, 계약전력, 설치 공간을 확인합니다.</p>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <h3>사양 설계 · 견적</h3>
+          <p>용량과 예열·순환 방식을 정하고 해외 제조사 FOB/CIF 견적을 비교해 제안합니다.</p>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <h3>수입 · 통관</h3>
+          <p>발주·선적·통관 일정을 관리하고 국내 반입까지 진행 상황을 공유합니다.</p>
+        </li>
+        <li>
+          <span class="step-num">04</span>
+          <h3>설치 · 시운전 지원</h3>
+          <p>배관 연결, 전기 결선, 시운전 체크리스트와 운전 교육을 지원합니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= QUOTE ================= -->
+  <section class="section section-alt" id="quote" aria-labelledby="quote-title">
+    <div class="container quote-layout">
+      <div class="section-head quote-head">
+        <span class="eyebrow">견적 문의</span>
+        <h2 class="section-title" id="quote-title">현장에 맞는 IH 보일러 사양과 견적을 받아보세요</h2>
+        <p class="section-lead">업체 정보와 필요 용량을 남겨주시면 확인 후 사양과 예상 견적을 안내드립니다. 입력 내용은 자동 저장되며, 아래 버튼으로 메일을 바로 보내거나 Pickle에 정리를 요청할 수 있습니다.</p>
+        <ul class="quote-points">
+          <li><svg aria-hidden="true"><use href="#i-check"></use></svg>30~800kW 용량별 맞춤 사양 제안</li>
+          <li><svg aria-hidden="true"><use href="#i-check"></use></svg>해외 우수 제조사 3곳 FOB/CIF 비교 견적 예정</li>
+          <li><svg aria-hidden="true"><use href="#i-check"></use></svg>국내 현장 설치·시운전·KC 확인 별도 협의</li>
+        </ul>
+      </div>
+
+      <form class="quote-form" id="quoteForm" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="company">업체명 / 지역</label>
+            <input id="company" name="company" type="text" autocomplete="organization" placeholder="예: 울산 OO세차장 / 온산" data-key="quote.company">
+          </div>
+          <div class="form-field">
+            <label for="industry">업종</label>
+            <div class="select-wrap">
+              <select id="industry" name="industry" data-key="quote.industry">
+                <option value="">선택해 주세요</option>
+                <option value="세차장">세차장</option>
+                <option value="목욕탕·수영장">목욕탕·수영장</option>
+                <option value="양식장·축사">양식장·축사</option>
+                <option value="공장·기숙사">공장·기숙사</option>
+                <option value="기타">기타</option>
+              </select>
+              <svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="capacity">필요 용량 (t/h 또는 kW)</label>
+            <input id="capacity" name="capacity" type="text" placeholder="예: 100kW / 2t/h" data-key="quote.capacity">
+          </div>
+          <div class="form-field">
+            <label for="contact">연락처</label>
+            <input id="contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="휴대전화 또는 사무실 전화" data-key="quote.contact">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a class="btn btn-amber" id="mailtoBtn" href="mailto:qkrehdxor81a@gmail.com">메일로 견적 요청하기</a>
+          <a class="btn btn-outline" id="promptBtn" href="prompt:IH 유도가열 보일러 견적 요청 정리해줘">Pickle로 견적 정리 요청</a>
+        </div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite">입력 내용은 자동 저장됩니다. 메일로 보내려면 ‘메일로 견적 요청하기’를 눌러 주세요.</p>
+        <div class="mail-fallback" id="mailFallback" hidden>
+          <div class="mail-fallback-head">
+            <strong>메일 앱이 자동으로 열리지 않으면</strong>
+            <button type="button" class="copy-btn" id="copyMailBtn">메일 내용 복사</button>
+          </div>
+          <p class="mail-fallback-hint">아래 내용을 복사해 <strong>qkrehdxor81a@gmail.com</strong>으로 보내주세요.</p>
+          <textarea id="mailPreview" readonly rows="7" aria-label="메일로 보낼 제목과 본문"></textarea>
+        </div>
+        <p class="form-note">Pickle 앱에서 ‘Pickle로 견적 정리 요청’을 누르면, 저장된 입력 내용을 바탕으로 견적 요청 정리를 요청할 수 있습니다.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#F5A524"/>
+        <path d="M7 11.5c3-4 6 4 9 0s6 4 9 0" fill="none" stroke="#07101E" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M7 17.5c3-4 6 4 9 0s6 4 9 0" fill="none" stroke="#07101E" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M9.5 23.5h13" fill="none" stroke="#07101E" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span>IH 유도가열 온수보일러 기술중개</span>
+    </div>
+    <p class="footer-line">한국 산업설비 수입·기술중개 · 담당 Mr. Park · 문의 qkrehdxor81a@gmail.com</p>
+    <p class="footer-copy">© 2026 IH 유도가열 온수보일러 기술중개</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var fmt = new Intl.NumberFormat('ko-KR');
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e) {}
+
+  var store = {
+    get: function(key){ try { return window.localStorage.getItem(key); } catch(e) { return null; } },
+    set: function(key, val){ try { window.localStorage.setItem(key, val); } catch(e) {} }
+  };
+
+  /* ---------------- Capacity selector tabs ---------------- */
+  var tabs = $$('.cap-tab');
+  var panels = $$('.cap-panel');
+
+  function selectTab(id, focusPanel){
+    tabs.forEach(function(tab){
+      var on = tab.getAttribute('data-cap') === id;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function(panel){
+      var on = panel.getAttribute('data-panel') === id;
+      if (on) { panel.removeAttribute('hidden'); } else { panel.setAttribute('hidden', ''); }
+    });
+  }
+
+  tabs.forEach(function(tab, idx){
+    tab.addEventListener('click', function(){ selectTab(tab.getAttribute('data-cap')); });
+    tab.addEventListener('keydown', function(e){
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+        selectTab(next.getAttribute('data-cap'));
+      }
+    });
+  });
+
+  /* ---------------- Savings calculator ---------------- */
+  var INDS = {
+    carwash: { label: '세차장', dT: 30, outTemp: 45 },
+    bath: { label: '목욕탕·수영장', dT: 45, outTemp: 60 },
+    farm: { label: '양식장·축사', dT: 20, outTemp: 35 },
+    factory: { label: '공장·기숙사', dT: 40, outTemp: 55 }
+  };
+  var SRCS = {
+    kerosene: { label: '등유', price: 1600, energy: 9.7, eff: 0.85, effLabel: '효율 85%' },
+    lpg: { label: 'LPG', price: 1600, energy: 12.8, eff: 0.85, effLabel: '효율 85%' },
+    rod: { label: '구형 전열봉', price: null, energy: null, eff: 0.80, effLabel: '효율 80% 가정' }
+  };
+  var ELEC_PRICE = 133;   // 원/kWh (가정)
+  var IH_EFF = 0.98;
+  var DAYS = 30;
+  var HOURS_PER_DAY = 10;
+
+  var state = { industry: 'carwash', usage: 10, source: 'kerosene' };
+  var calcUsed = false;
+
+  (function restoreCalc(){
+    var si = store.get('calc.industry');
+    if (si && INDS[si]) { state.industry = si; calcUsed = true; }
+    var su = parseInt(store.get('calc.usage'), 10);
+    if (su >= 1 && su <= 30) { state.usage = su; calcUsed = true; }
+    var ss = store.get('calc.source');
+    if (ss && SRCS[ss]) { state.source = ss; calcUsed = true; }
+  })();
+
+  var usageRange = $('#usageRange');
+  var usageOut = $('#usageOut');
+  var industryHint = $('#industryHint');
+  var savingsMonthEl = $('#savingsMonth');
+  var savingsYearEl = $('#savingsYear');
+  var ihCostEl = $('#ihCost');
+  var curCostEl = $('#curCost');
+  var curNameEl = $('#curName');
+  var ihBarEl = $('#ihBar');
+  var curBarEl = $('#curBar');
+  var recoTextEl = $('#recoText');
+
+  function compute(){
+    var ind = INDS[state.industry];
+    var src = SRCS[state.source];
+    var dailyThermal = state.usage * 1000 * 4.18 * ind.dT / 3600; // kWh/일 (열량)
+    var monthlyThermal = dailyThermal * DAYS;
+    var ihCost = (monthlyThermal / IH_EFF) * ELEC_PRICE;
+    var curCost;
+    if (state.source === 'rod') {
+      curCost = (monthlyThermal / src.eff) * ELEC_PRICE;
+    } else {
+      curCost = (monthlyThermal / (src.energy * src.eff)) * src.price;
+    }
+    var diff = curCost - ihCost;
+    return {
+      dailyThermal: dailyThermal,
+      ihCost: ihCost,
+      curCost: curCost,
+      saveMonth: diff > 0 ? diff : 0,
+      saveYear: diff > 0 ? diff * 12 : 0,
+      maxCost: Math.max(ihCost, curCost, 1),
+      recoKw: (dailyThermal / IH_EFF) / HOURS_PER_DAY
+    };
+  }
+
+  function recommend(kw){
+    if (kw <= 30) return { text: '30kW 모델', line: '소형 라인' };
+    if (kw <= 60) return { text: '60kW 모델', line: '중형 라인' };
+    if (kw <= 100) return { text: '100kW 모델', line: '산업용 라인' };
+    if (kw <= 200) return { text: '200kW급 모델', line: '200~800kW 대형 라인' };
+    return { text: '200~800kW 모듈 구성', line: '대형 라인' };
+  }
+
+  function recalc(){
+    var ind = INDS[state.industry];
+    var src = SRCS[state.source];
+
+    var monthly = compute();
+
+    // controls UI
+    $$('#industryChips .opt-chip').forEach(function(btn){
+      var on = btn.getAttribute('data-industry') === state.industry;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('#sourceChips .opt-chip').forEach(function(btn){
+      var on = btn.getAttribute('data-source') === state.source;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    usageRange.value = String(state.usage);
+    usageRange.style.setProperty('--pct', (((state.usage - 1) / 29) * 100).toFixed(1) + '%');
+    usageOut.innerHTML = state.usage + '<small>톤 / 일</small>';
+    industryHint.textContent = '가정: 입수 15℃ → 온수 ' + ind.outTemp + '℃ (ΔT ' + ind.dT + '℃)';
+
+    // results
+    savingsMonthEl.textContent = fmt.format(Math.round(monthly.saveMonth));
+    savingsYearEl.textContent = fmt.format(Math.round(monthly.saveYear));
+    ihCostEl.textContent = fmt.format(Math.round(monthly.ihCost)) + '원';
+    curCostEl.textContent = fmt.format(Math.round(monthly.curCost)) + '원';
+    curNameEl.innerHTML = '현재 열원 · ' + src.label + '<em>' + src.effLabel + '</em>';
+    ihBarEl.style.width = Math.max(6, (monthly.ihCost / monthly.maxCost) * 100).toFixed(1) + '%';
+    curBarEl.style.width = Math.max(6, (monthly.curCost / monthly.maxCost) * 100).toFixed(1) + '%';
+
+    var rec = recommend(monthly.recoKw);
+    recoTextEl.innerHTML = '일 ' + HOURS_PER_DAY + '시간 가동 기준 약 ' + Math.max(1, Math.ceil(monthly.recoKw)) + 'kW · <strong>' + rec.text + '</strong> 권장';
+
+    syncMailtoHref();
+  }
+
+  $$('#industryChips .opt-chip').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      state.industry = btn.getAttribute('data-industry');
+      calcUsed = true;
+      store.set('calc.industry', state.industry);
+      store.set('calc.used', '1');
+      recalc();
+    });
+  });
+
+  $$('#sourceChips .opt-chip').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      state.source = btn.getAttribute('data-source');
+      calcUsed = true;
+      store.set('calc.source', state.source);
+      store.set('calc.used', '1');
+      recalc();
+    });
+  });
+
+  usageRange.addEventListener('input', function(){
+    var v = parseInt(usageRange.value, 10);
+    if (!(v >= 1 && v <= 30)) v = 10;
+    state.usage = v;
+    calcUsed = true;
+    store.set('calc.usage', String(v));
+    store.set('calc.used', '1');
+    recalc();
+  });
+
+  /* ---------------- Quote form ---------------- */
+  var form = $('#quoteForm');
+  var companyEl = $('#company');
+  var industryEl = $('#industry');
+  var capacityEl = $('#capacity');
+  var contactEl = $('#contact');
+  var mailtoBtn = $('#mailtoBtn');
+  var formStatus = $('#formStatus');
+  var defaultStatus = formStatus.textContent;
+  var mailFallback = $('#mailFallback');
+  var mailPreview = $('#mailPreview');
+  var copyMailBtn = $('#copyMailBtn');
+
+  $$('[data-key]', form).forEach(function(el){
+    var saved = store.get(el.getAttribute('data-key'));
+    if (saved !== null) el.value = saved;
+    var evtName = el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(evtName, function(){
+      store.set(el.getAttribute('data-key'), el.value);
+      if (formStatus.classList.contains('is-error')) {
+        formStatus.classList.remove('is-error');
+        formStatus.textContent = defaultStatus;
+      }
+      if (!mailFallback.hidden) renderMailPreview();
+      syncMailtoHref();
+    });
+  });
+
+  function getFormData(){
+    return {
+      company: companyEl.value.trim(),
+      industry: industryEl.value,
+      capacity: capacityEl.value.trim(),
+      contact: contactEl.value.trim()
+    };
+  }
+
+  function buildMail(){
+    var f = getFormData();
+    var subject = '[IH 유도가열 보일러 견적 요청] ' + (f.company || '업체명 미입력');
+    var lines = [
+      '안녕하세요, IH 유도가열 온수보일러 견적을 요청드립니다.',
+      '',
+      '· 업체명/지역: ' + (f.company || '-'),
+      '· 업종: ' + (f.industry || '-'),
+      '· 필요 용량(t/h 또는 kW): ' + (f.capacity || '-'),
+      '· 연락처: ' + (f.contact || '-')
+    ];
+    if (calcUsed) {
+      var c = compute();
+      lines.push(
+        '',
+        '[절감 계산기 조건]',
+        '· 업종: ' + INDS[state.industry].label + ' / 일일 온수 사용량: ' + state.usage + '톤 / 현재 열원: ' + SRCS[state.source].label,
+        '· 예상 월간 절감액: 약 ' + fmt.format(Math.round(c.saveMonth)) + '원 (연간 약 ' + fmt.format(Math.round(c.saveYear)) + '원)'
+      );
+    }
+    var body = lines.join('\r\n');
+    return {
+      subject: subject,
+      body: body,
+      text: '제목: ' + subject + '\r\n\r\n' + body,
+      url: 'mailto:qkrehdxor81a@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+    };
+  }
+
+  function renderMailPreview(){
+    mailPreview.value = buildMail().text;
+  }
+
+  function syncMailtoHref(){
+    mailtoBtn.href = buildMail().url;
+  }
+
+  mailtoBtn.addEventListener('click', function(e){
+    var f = getFormData();
+    if (!f.company || !f.contact) {
+      e.preventDefault();
+      mailFallback.hidden = true;
+      formStatus.classList.add('is-error');
+      formStatus.textContent = '메일로 보내려면 업체명/지역과 연락처를 입력해 주세요.';
+      if (!f.company) companyEl.focus();
+      else contactEl.focus();
+      return;
+    }
+    var mail = buildMail();
+    mailPreview.value = mail.text;
+    mailFallback.hidden = false;
+    formStatus.classList.remove('is-error');
+    formStatus.textContent = '메일 앱이 열리면 작성 내용이 자동으로 채워집니다. 열리지 않으면 아래 내용을 복사해 qkrehdxor81a@gmail.com으로 보내주세요.';
+  });
+
+  copyMailBtn.addEventListener('click', function(){
+    var ok = false;
+    try {
+      mailPreview.focus();
+      mailPreview.select();
+      mailPreview.setSelectionRange(0, mailPreview.value.length);
+      ok = !!document.execCommand('copy');
+    } catch (e) { ok = false; }
+    copyMailBtn.textContent = ok ? '복사됨' : '전체 선택됨 · 길게 눌러 복사';
+    window.setTimeout(function(){ copyMailBtn.textContent = '메일 내용 복사'; }, 2200);
+  });
+
+  /* ---------------- Calculator -> Quote bridge ---------------- */
+  var sendToQuote = $('#sendToQuote');
+  sendToQuote.addEventListener('click', function(){
+    var monthly = compute();
+    var kw = Math.max(1, Math.ceil(monthly.recoKw));
+    var capText;
+    if (kw <= 30) capText = '30kW';
+    else if (kw <= 60) capText = '60kW';
+    else if (kw <= 100) capText = '100kW';
+    else if (kw <= 200) capText = '200kW급';
+    else capText = Math.ceil(kw / 100) * 100 + 'kW (200~800kW 모듈)';
+
+    industryEl.value = INDS[state.industry].label;
+    store.set('quote.industry', industryEl.value);
+    capacityEl.value = capText;
+    store.set('quote.capacity', capacityEl.value);
+    syncMailtoHref();
+
+    if (!formStatus.classList.contains('is-error')) {
+      formStatus.textContent = '계산 조건(업종·필요 용량)이 견적 문의에 반영되었습니다. 업체명과 연락처를 입력해 주세요.';
+    }
+
+    var quoteSection = $('#quote');
+    if (quoteSection) {
+      try { quoteSection.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
+      catch(e) { quoteSection.scrollIntoView(); }
+    }
+    form.classList.remove('is-flash');
+    void form.offsetWidth;
+    form.classList.add('is-flash');
+    if (!companyEl.value.trim()) {
+      window.setTimeout(function(){ try { companyEl.focus({ preventScroll: true }); } catch(e) { companyEl.focus(); } }, reduceMotion ? 0 : 520);
+    }
+  });
+
+  /* ---------------- Init ---------------- */
+  selectTab('100');
+  recalc();
+})();
+</script>
+</body>
+</html>
