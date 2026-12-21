@@ -287,8 +287,10 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
   .cap-head{flex-direction:row;justify-content:space-between;align-items:flex-start;gap:20px}
 }
 @media (min-width:920px){
-  .lineup-shell{grid-template-columns:264px minmax(0,1fr);gap:28px;padding:22px}
-  .lineup-tabs{grid-template-columns:1fr;align-content:start;gap:9px}
+  .lineup-shell{grid-template-columns:264px minmax(0,1fr);grid-template-areas:"photo panels" "tabs panels";gap:16px 28px;padding:22px}
+  .boiler-photo{max-width:none;justify-self:stretch;grid-area:photo}
+  .lineup-tabs{grid-area:tabs;grid-template-columns:1fr;align-content:start;gap:9px}
+  .cap-panels{grid-area:panels}
   .cap-tab{min-height:80px;padding:13px 18px}
   .cap-kw{font-size:1.55rem}
   .cap-kw-wide{font-size:1.3rem}
@@ -355,6 +357,21 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .auto-price strong{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
 .auto-price-note{font-size:12px;color:var(--quiet);line-height:1.5}
 .auto-body .btn{width:100%;margin-top:auto;font-size:15px}
+
+/* ---------- Product photos & concept diagrams ---------- */
+.shot{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#E4E7EB;border:1px solid rgba(255,255,255,.16);box-shadow:0 16px 32px -20px rgba(0,0,0,.6)}
+.shot img{display:block;width:100%;height:auto}
+.shot-tag{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(7,16,30,.84);color:#F7FAFE;font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:1.3;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.shot-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);flex:0 0 auto}
+.concept{margin:12px 0 0;padding:12px 12px 10px;border-radius:16px;background:linear-gradient(155deg,#071223 0%,#0C2039 100%);border:1px solid rgba(255,255,255,.1);color:var(--on-navy)}
+.concept-label{display:inline-flex;align-items:center;gap:7px;margin:0 0 6px;font-size:11px;font-weight:800;color:#FBBF24;letter-spacing:.02em;line-height:1.4}
+.concept-label::before{content:"";width:14px;height:2px;border-radius:2px;background:currentColor}
+.concept svg{display:block;width:100%;height:auto}
+.concept figcaption{font-size:11px;color:#8FA2B8;text-align:center;line-height:1.5;margin-top:4px;padding:0 4px}
+.flow-card .concept{margin-top:0}
+.boiler-photo{margin:0;width:100%;max-width:280px;justify-self:center;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 32px -22px rgba(7,16,30,.4)}
+.boiler-photo .shot{border:0;border-radius:0;box-shadow:none}
+.boiler-photo figcaption{padding:9px 12px 10px;font-size:11.5px;line-height:1.55;color:var(--quiet);text-align:center}
 
 /* ---------- Flow meter ---------- */
 .flow-layout{display:grid;gap:16px;min-width:0}
@@ -768,6 +785,13 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
       </div>
 
       <div class="lineup-shell">
+        <figure class="boiler-photo">
+          <div class="shot">
+            <img src="assets/ih-boiler.jpg" width="800" height="1000" alt="IH 유도가열 온수보일러 캐비닛형 제품 사진 — 디지털 제어 패널과 상·하부 플랜지 배관 연결부" loading="lazy" decoding="async">
+            <span class="shot-tag">제품 실물</span>
+          </div>
+          <figcaption>캐비닛 일체형 IH 유도가열 온수보일러 · 용량에 따라 외형·모듈 구성은 달라질 수 있습니다</figcaption>
+        </figure>
         <div class="lineup-tabs" role="tablist" aria-label="용량 선택">
           <button class="cap-tab" role="tab" id="tab-30" aria-selected="false" aria-controls="panel-30" data-cap="30" tabindex="-1" type="button">
             <span class="cap-kw">30<small>kW</small></span><span class="cap-name">소형</span>
@@ -1036,47 +1060,54 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
       <div class="auto-grid is-single">
         <article class="auto-card is-single" aria-labelledby="bevel-title">
           <figure class="auto-visual">
-            <svg viewBox="0 0 360 190" role="img" aria-labelledby="bevel-diagram-title bevel-diagram-desc">
-              <title id="bevel-diagram-title">휴대용 파이프 베벨링 머신 개념도</title>
-              <desc id="bevel-diagram-desc">배관 안쪽에 내경 셀프 센터링 클램프를 넣어 고정하고, 회전하는 절삭 헤드가 파이프 끝단을 냉간 가공으로 V자형 면취하는 구조.</desc>
-              <!-- pipe -->
-              <rect x="26" y="68" width="222" height="64" rx="6" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
-              <rect x="28" y="83" width="220" height="34" fill="#07101E"/>
-              <path d="M32 74h210" fill="none" stroke="#5A7BA3" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
-              <!-- bevel cut edges -->
-              <path d="M248 68 240 83" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
-              <path d="M248 132 240 117" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
-              <path d="M248 68h-8l8 15z" fill="#F5A524" opacity=".5"/>
-              <path d="M248 132h-8l8-15z" fill="#F5A524" opacity=".5"/>
-              <!-- internal clamp shaft -->
-              <rect x="58" y="96" width="182" height="8" rx="4" fill="#3E5C82"/>
-              <circle cx="58" cy="100" r="5" fill="#7DD3FC"/>
-              <!-- self-centering pads -->
-              <rect x="104" y="83" width="46" height="8" rx="2" fill="#F5A524"/>
-              <rect x="104" y="109" width="46" height="8" rx="2" fill="#F5A524"/>
-              <rect x="123" y="91" width="8" height="18" fill="#B8680D"/>
-              <path d="M112 96 120 91v18z" fill="#F5A524" opacity=".55"/>
-              <path d="M142 96 134 91v18z" fill="#F5A524" opacity=".55"/>
-              <!-- cutting head & tool bits -->
-              <rect x="260" y="54" width="18" height="92" rx="5" fill="#0F2038" stroke="#F5A524" stroke-width="1.6"/>
-              <path d="M260 74 249 81 260 86z" fill="#FBBF24"/>
-              <path d="M260 126 249 119 260 114z" fill="#FBBF24"/>
-              <ellipse cx="269" cy="100" rx="9" ry="52" fill="none" stroke="#7DD3FC" stroke-width="1.5" stroke-dasharray="4 5"/>
-              <path d="m269 42 6 8-10 1z" fill="#7DD3FC"/>
-              <text x="292" y="100" font-size="10.5" font-weight="700" fill="#7DD3FC">≈ 50 RPM</text>
-              <text x="292" y="114" font-size="9.5" font-weight="500" fill="#A9B7C9">AC 220V</text>
-              <text x="292" y="126" font-size="9.5" font-weight="500" fill="#A9B7C9">1.2~2.0 kW</text>
-              <!-- labels -->
-              <text x="26" y="34" font-size="10.5" font-weight="800" fill="#FBBF24">내경 셀프 센터링 클램프</text>
-              <path d="M80 40v52" fill="none" stroke="#F5A524" stroke-width="1.2" stroke-dasharray="3 4"/>
-              <circle cx="80" cy="93" r="2.6" fill="#F5A524"/>
-              <text x="338" y="34" font-size="10.5" font-weight="800" fill="#EAF1F9" text-anchor="end">냉간 V-그루브 면취</text>
-              <path d="M300 40 244 78" fill="none" stroke="#F5A524" stroke-width="1.2" stroke-dasharray="3 4"/>
-              <circle cx="244" cy="79" r="2.6" fill="#F5A524"/>
-              <text x="180" y="160" font-size="10.5" font-weight="600" fill="#A9B7C9" text-anchor="middle">Ø18~240 mm · 살두께 ≤15~20 mm · 12~14 kg</text>
-              <text x="180" y="176" font-size="10" font-weight="600" fill="#7DD3FC" text-anchor="middle">탄소강 · 스테인리스 · 합금강 대응</text>
-            </svg>
-            <figcaption>내경 클램프 고정 + 회전 절삭 헤드 V-그루브 면취 개념도</figcaption>
+            <div class="shot">
+              <img src="assets/pipe-beveler.jpg" width="960" height="720" alt="휴대용 전동 파이프 베벨링 머신 제품 사진 — 내경 클램프 면취기와 휴대 공구 케이스" loading="lazy" decoding="async">
+              <span class="shot-tag">제품 실물</span>
+            </div>
+            <figure class="concept">
+              <span class="concept-label">구조 개념도</span>
+                <svg viewBox="0 0 360 190" role="img" aria-labelledby="bevel-diagram-title bevel-diagram-desc">
+                <title id="bevel-diagram-title">휴대용 파이프 베벨링 머신 개념도</title>
+                <desc id="bevel-diagram-desc">배관 안쪽에 내경 셀프 센터링 클램프를 넣어 고정하고, 회전하는 절삭 헤드가 파이프 끝단을 냉간 가공으로 V자형 면취하는 구조.</desc>
+                <!-- pipe -->
+                <rect x="26" y="68" width="222" height="64" rx="6" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+                <rect x="28" y="83" width="220" height="34" fill="#07101E"/>
+                <path d="M32 74h210" fill="none" stroke="#5A7BA3" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+                <!-- bevel cut edges -->
+                <path d="M248 68 240 83" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+                <path d="M248 132 240 117" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+                <path d="M248 68h-8l8 15z" fill="#F5A524" opacity=".5"/>
+                <path d="M248 132h-8l8-15z" fill="#F5A524" opacity=".5"/>
+                <!-- internal clamp shaft -->
+                <rect x="58" y="96" width="182" height="8" rx="4" fill="#3E5C82"/>
+                <circle cx="58" cy="100" r="5" fill="#7DD3FC"/>
+                <!-- self-centering pads -->
+                <rect x="104" y="83" width="46" height="8" rx="2" fill="#F5A524"/>
+                <rect x="104" y="109" width="46" height="8" rx="2" fill="#F5A524"/>
+                <rect x="123" y="91" width="8" height="18" fill="#B8680D"/>
+                <path d="M112 96 120 91v18z" fill="#F5A524" opacity=".55"/>
+                <path d="M142 96 134 91v18z" fill="#F5A524" opacity=".55"/>
+                <!-- cutting head & tool bits -->
+                <rect x="260" y="54" width="18" height="92" rx="5" fill="#0F2038" stroke="#F5A524" stroke-width="1.6"/>
+                <path d="M260 74 249 81 260 86z" fill="#FBBF24"/>
+                <path d="M260 126 249 119 260 114z" fill="#FBBF24"/>
+                <ellipse cx="269" cy="100" rx="9" ry="52" fill="none" stroke="#7DD3FC" stroke-width="1.5" stroke-dasharray="4 5"/>
+                <path d="m269 42 6 8-10 1z" fill="#7DD3FC"/>
+                <text x="292" y="100" font-size="10.5" font-weight="700" fill="#7DD3FC">≈ 50 RPM</text>
+                <text x="292" y="114" font-size="9.5" font-weight="500" fill="#A9B7C9">AC 220V</text>
+                <text x="292" y="126" font-size="9.5" font-weight="500" fill="#A9B7C9">1.2~2.0 kW</text>
+                <!-- labels -->
+                <text x="26" y="34" font-size="10.5" font-weight="800" fill="#FBBF24">내경 셀프 센터링 클램프</text>
+                <path d="M80 40v52" fill="none" stroke="#F5A524" stroke-width="1.2" stroke-dasharray="3 4"/>
+                <circle cx="80" cy="93" r="2.6" fill="#F5A524"/>
+                <text x="338" y="34" font-size="10.5" font-weight="800" fill="#EAF1F9" text-anchor="end">냉간 V-그루브 면취</text>
+                <path d="M300 40 244 78" fill="none" stroke="#F5A524" stroke-width="1.2" stroke-dasharray="3 4"/>
+                <circle cx="244" cy="79" r="2.6" fill="#F5A524"/>
+                <text x="180" y="160" font-size="10.5" font-weight="600" fill="#A9B7C9" text-anchor="middle">Ø18~240 mm · 살두께 ≤15~20 mm · 12~14 kg</text>
+                <text x="180" y="176" font-size="10" font-weight="600" fill="#7DD3FC" text-anchor="middle">탄소강 · 스테인리스 · 합금강 대응</text>
+              </svg>
+              <figcaption>내경 클램프 고정 + 회전 절삭 헤드 V-그루브 면취 개념도</figcaption>
+            </figure>
           </figure>
           <div class="auto-body">
             <div>
@@ -1132,68 +1163,11 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
           <div class="flow-visual-wrap">
           <figure class="flow-visual">
             <span class="flow-badge"><span class="pulse-dot" aria-hidden="true"></span>TDS-100H 계열 · 외벽 부착형</span>
-            <svg viewBox="0 0 480 342" role="img" aria-labelledby="flow-diagram-title flow-diagram-desc">
-              <title id="flow-diagram-title">외벽 부착형 초음파 유량계 측정 개념도</title>
-              <desc id="flow-diagram-desc">배관 위 외벽에 클램프로 고정한 센서 2개가 초음파를 주고받아 유량을 계산하고, 케이블로 연결된 휴대형 표시부에 유량과 유속, 누적량이 표시되는 구조.</desc>
-              <defs>
-                <linearGradient id="fmPipe" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#4B6A8F"/>
-                  <stop offset=".5" stop-color="#1D3550"/>
-                  <stop offset="1" stop-color="#0F2238"/>
-                </linearGradient>
-                <linearGradient id="fmWater" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#0EA5E9"/>
-                  <stop offset="1" stop-color="#38BDF8"/>
-                </linearGradient>
-                <radialGradient id="fmGlow" cx=".5" cy=".5" r=".5">
-                  <stop offset="0" stop-color="#F5A524" stop-opacity=".26"/>
-                  <stop offset="1" stop-color="#F5A524" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-
-              <circle cx="240" cy="240" r="150" fill="url(#fmGlow)"/>
-
-              <!-- handheld display unit -->
-              <g transform="translate(296 26)">
-                <rect x="0" y="0" width="162" height="112" rx="16" fill="#0F2038" stroke="#3E5C82" stroke-width="1.6"/>
-                <rect x="12" y="12" width="138" height="60" rx="9" fill="#061322" stroke="#2A4668" stroke-width="1.4"/>
-                <text x="81" y="40" font-size="19" font-weight="800" fill="#FBBF24" text-anchor="middle">125.6 m³/h</text>
-                <text x="81" y="58" font-size="8.6" font-weight="500" fill="#8FA2B8" text-anchor="middle">유속 1.84 m/s · 누적 12,480 m³</text>
-                <circle cx="28" cy="90" r="4.5" fill="#3E5C82"/>
-                <circle cx="46" cy="90" r="4.5" fill="#3E5C82"/>
-                <circle cx="64" cy="90" r="4.5" fill="#F5A524"/>
-                <rect x="88" y="85" width="62" height="10" rx="5" fill="#1C3350"/>
-              </g>
-              <text x="377" y="160" font-size="12" font-weight="600" fill="#A9B7C9" text-anchor="middle">휴대형 표시부 · 514g</text>
-
-              <!-- cables from clamp-on sensors to display unit -->
-              <path d="M162 188 C 196 148, 244 128, 298 100" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
-              <path d="M246 188 C 258 158, 274 136, 298 116" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
-
-              <!-- pipe -->
-              <rect x="20" y="212" width="440" height="66" rx="33" fill="url(#fmPipe)" stroke="#41618A" stroke-width="1.5"/>
-              <rect x="26" y="224" width="428" height="42" rx="21" fill="url(#fmWater)" opacity=".82"/>
-              <path class="flow" d="M46 245h380" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 14"/>
-              <path d="m428 238 8 7-8 7" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-              <!-- clamp-on sensors -->
-              <rect x="140" y="184" width="44" height="30" rx="8" fill="#F5A524" stroke="#B8680D" stroke-width="1.8"/>
-              <rect x="148" y="176" width="28" height="10" rx="4" fill="#B8680D"/>
-              <rect x="224" y="184" width="44" height="30" rx="8" fill="#F5A524" stroke="#B8680D" stroke-width="1.8"/>
-              <rect x="232" y="176" width="28" height="10" rx="4" fill="#B8680D"/>
-
-              <!-- ultrasonic V path through fluid -->
-              <path d="M162 214 204 262 246 214" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 5"/>
-              <circle cx="162" cy="214" r="3.4" fill="#FBBF24"/>
-              <circle cx="204" cy="262" r="3.4" fill="#FBBF24"/>
-              <circle cx="246" cy="214" r="3.4" fill="#FBBF24"/>
-
-              <text x="24" y="142" font-size="12.5" font-weight="800" fill="#FBBF24">클램프 센서 2개</text>
-              <text x="24" y="160" font-size="11" font-weight="500" fill="#A9B7C9">배관 외벽 부착 · V경로 초음파 측정</text>
-              <text x="240" y="312" font-size="14" font-weight="800" fill="#EAF1F9" text-anchor="middle">배관 절단 · 단수 없이 외벽에 클램프 부착</text>
-              <text x="240" y="331" font-size="12" font-weight="500" fill="#A9B7C9" text-anchor="middle">유량 · 유속 · 누적량 동시 측정</text>
-            </svg>
-            <figcaption>외벽 부착형 초음파 유량계 측정 개념도 · 센서 2개를 배관 외벽에 클램프로 고정해 초음파 시간차로 유량을 계산합니다</figcaption>
+            <div class="shot">
+              <img src="assets/flowmeter.jpg" width="960" height="720" alt="외벽 부착형 휴대용 초음파 유량계 세트 제품 사진 — LCD·키패드 본체, 클램프식 초음파 센서 2개, 연결 케이블, 휴대 케이스" loading="lazy" decoding="async">
+              <span class="shot-tag">제품 실물</span>
+            </div>
+            <figcaption>휴대용 초음파 유량계 세트 구성 · 본체 · 클램프식 센서 2개 · 연결 케이블 · 휴대 케이스</figcaption>
           </figure>
           </div>
 
@@ -1202,6 +1176,72 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
               <p class="cap-tier">03 · 계측·안전 진단 · 배관 유량 측정</p>
               <h3 class="flow-title">외벽 부착형 휴대용 초음파 유량계 (TDS-100H 계열)</h3>
               <p class="flow-advantage">배관 절단·단수 없이 외벽에 <strong>센서 2개만 클램프로 부착</strong>해 <strong>유량·유속·누적량</strong>을 측정합니다. 가동 중인 냉각수·공업용수·약품 라인을 멈추지 않고 점검할 수 있어 시운전과 설비 검증에 적합합니다.</p>
+
+            <figure class="concept">
+              <span class="concept-label">측정 원리 개념도</span>
+                <svg viewBox="0 0 480 342" role="img" aria-labelledby="flow-diagram-title flow-diagram-desc">
+                <title id="flow-diagram-title">외벽 부착형 초음파 유량계 측정 개념도</title>
+                <desc id="flow-diagram-desc">배관 위 외벽에 클램프로 고정한 센서 2개가 초음파를 주고받아 유량을 계산하고, 케이블로 연결된 휴대형 표시부에 유량과 유속, 누적량이 표시되는 구조.</desc>
+                <defs>
+                  <linearGradient id="fmPipe" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#4B6A8F"/>
+                    <stop offset=".5" stop-color="#1D3550"/>
+                    <stop offset="1" stop-color="#0F2238"/>
+                  </linearGradient>
+                  <linearGradient id="fmWater" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#0EA5E9"/>
+                    <stop offset="1" stop-color="#38BDF8"/>
+                  </linearGradient>
+                  <radialGradient id="fmGlow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#F5A524" stop-opacity=".26"/>
+                    <stop offset="1" stop-color="#F5A524" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <circle cx="240" cy="240" r="150" fill="url(#fmGlow)"/>
+
+                <!-- handheld display unit -->
+                <g transform="translate(296 26)">
+                  <rect x="0" y="0" width="162" height="112" rx="16" fill="#0F2038" stroke="#3E5C82" stroke-width="1.6"/>
+                  <rect x="12" y="12" width="138" height="60" rx="9" fill="#061322" stroke="#2A4668" stroke-width="1.4"/>
+                  <text x="81" y="40" font-size="19" font-weight="800" fill="#FBBF24" text-anchor="middle">125.6 m³/h</text>
+                  <text x="81" y="58" font-size="8.6" font-weight="500" fill="#8FA2B8" text-anchor="middle">유속 1.84 m/s · 누적 12,480 m³</text>
+                  <circle cx="28" cy="90" r="4.5" fill="#3E5C82"/>
+                  <circle cx="46" cy="90" r="4.5" fill="#3E5C82"/>
+                  <circle cx="64" cy="90" r="4.5" fill="#F5A524"/>
+                  <rect x="88" y="85" width="62" height="10" rx="5" fill="#1C3350"/>
+                </g>
+                <text x="377" y="160" font-size="12" font-weight="600" fill="#A9B7C9" text-anchor="middle">휴대형 표시부 · 514g</text>
+
+                <!-- cables from clamp-on sensors to display unit -->
+                <path d="M162 188 C 196 148, 244 128, 298 100" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+                <path d="M246 188 C 258 158, 274 136, 298 116" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+
+                <!-- pipe -->
+                <rect x="20" y="212" width="440" height="66" rx="33" fill="url(#fmPipe)" stroke="#41618A" stroke-width="1.5"/>
+                <rect x="26" y="224" width="428" height="42" rx="21" fill="url(#fmWater)" opacity=".82"/>
+                <path class="flow" d="M46 245h380" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 14"/>
+                <path d="m428 238 8 7-8 7" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- clamp-on sensors -->
+                <rect x="140" y="184" width="44" height="30" rx="8" fill="#F5A524" stroke="#B8680D" stroke-width="1.8"/>
+                <rect x="148" y="176" width="28" height="10" rx="4" fill="#B8680D"/>
+                <rect x="224" y="184" width="44" height="30" rx="8" fill="#F5A524" stroke="#B8680D" stroke-width="1.8"/>
+                <rect x="232" y="176" width="28" height="10" rx="4" fill="#B8680D"/>
+
+                <!-- ultrasonic V path through fluid -->
+                <path d="M162 214 204 262 246 214" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+                <circle cx="162" cy="214" r="3.4" fill="#FBBF24"/>
+                <circle cx="204" cy="262" r="3.4" fill="#FBBF24"/>
+                <circle cx="246" cy="214" r="3.4" fill="#FBBF24"/>
+
+                <text x="24" y="142" font-size="12.5" font-weight="800" fill="#FBBF24">클램프 센서 2개</text>
+                <text x="24" y="160" font-size="11" font-weight="500" fill="#A9B7C9">배관 외벽 부착 · V경로 초음파 측정</text>
+                <text x="240" y="312" font-size="14" font-weight="800" fill="#EAF1F9" text-anchor="middle">배관 절단 · 단수 없이 외벽에 클램프 부착</text>
+                <text x="240" y="331" font-size="12" font-weight="500" fill="#A9B7C9" text-anchor="middle">유량 · 유속 · 누적량 동시 측정</text>
+              </svg>
+              <figcaption>외벽 부착형 초음파 유량계 측정 개념도 · 센서 2개를 배관 외벽에 클램프로 고정해 초음파 시간차로 유량을 계산합니다</figcaption>
+            </figure>
             </div>
 
             <dl class="flow-metrics">
@@ -1248,52 +1288,59 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
         <div class="auto-grid is-single">
         <article class="auto-card is-single" aria-labelledby="acoustic-title">
           <figure class="auto-visual">
-            <svg viewBox="0 0 360 190" role="img" aria-labelledby="acoustic-diagram-title acoustic-diagram-desc">
-              <title id="acoustic-diagram-title">초음파 음향 카메라 누설·부분방전 시각화 개념도</title>
-              <desc id="acoustic-diagram-desc">MEMS 초음파 마이크 어레이가 장착된 휴대형 음향 카메라로 압축공기 누설과 배전반 부분방전 위치를 촬영해, 화면에 열화상처럼 음원 위치를 색상으로 겹쳐 보여주는 구조.</desc>
-              <!-- handheld acoustic camera -->
-              <rect x="18" y="30" width="112" height="76" rx="11" fill="#0F2038" stroke="#F5A524" stroke-width="1.6"/>
-              <rect x="26" y="38" width="96" height="52" rx="6" fill="#061322" stroke="#2A4668" stroke-width="1.3"/>
-              <path d="M32 76h84" fill="none" stroke="#3E5C82" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="98" cy="64" r="17" fill="#F5A524" opacity=".2"/>
-              <circle cx="98" cy="64" r="11" fill="#F5A524" opacity=".45"/>
-              <circle cx="98" cy="64" r="5.5" fill="#FBBF24"/>
-              <text x="32" y="59" font-size="10.5" font-weight="800" fill="#FBBF24">42.6 dB</text>
-              <text x="32" y="69" font-size="7" font-weight="600" fill="#8FA2B8">누설 음원 위치</text>
-              <!-- mic array -->
-              <rect x="130" y="46" width="16" height="42" rx="5" fill="#F5A524"/>
-              <circle cx="138" cy="55" r="2" fill="#07101E"/>
-              <circle cx="138" cy="64" r="2" fill="#07101E"/>
-              <circle cx="138" cy="73" r="2" fill="#07101E"/>
-              <circle cx="138" cy="82" r="2" fill="#07101E"/>
-              <!-- handle -->
-              <rect x="54" y="106" width="40" height="46" rx="9" fill="#0F2038" stroke="#41618A" stroke-width="1.4"/>
-              <rect x="66" y="118" width="16" height="22" rx="5" fill="#1C3350"/>
-              <!-- acoustic path to microphone array -->
-              <path d="M312 70C290 90 220 94 150 72" fill="none" stroke="#7DD3FC" stroke-width="1.2" stroke-dasharray="3 5" opacity=".85"/>
-              <!-- compressed air pipe with leak -->
-              <rect x="196" y="46" width="148" height="22" rx="6" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
-              <rect x="232" y="42" width="8" height="30" rx="2" fill="#41618A"/>
-              <path d="M318 68v7" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
-              <ellipse cx="318" cy="80" rx="5" ry="4" fill="#F5A524" opacity=".85"/>
-              <ellipse cx="318" cy="91" rx="9" ry="6" fill="#F5A524" opacity=".55"/>
-              <ellipse cx="318" cy="103" rx="13" ry="8" fill="#F5A524" opacity=".28"/>
-              <!-- electrical panel with partial discharge -->
-              <rect x="206" y="120" width="128" height="50" rx="6" fill="#0F2038" stroke="#41618A" stroke-width="1.4"/>
-              <rect x="216" y="130" width="12" height="24" rx="2" fill="#1C3350"/>
-              <rect x="233" y="130" width="12" height="24" rx="2" fill="#1C3350"/>
-              <rect x="250" y="130" width="12" height="24" rx="2" fill="#1C3350"/>
-              <rect x="267" y="130" width="12" height="24" rx="2" fill="#1C3350"/>
-              <circle cx="300" cy="142" r="13" fill="#F5A524" opacity=".18"/>
-              <path d="M292 130l7 6-5 3 7 4-5 4 8 4" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- labels -->
-              <text x="18" y="20" font-size="10.5" font-weight="800" fill="#FBBF24">MEMS 초음파 마이크 어레이 64~128채널급</text>
-              <text x="342" y="20" font-size="10.5" font-weight="800" fill="#EAF1F9" text-anchor="end">2~100 kHz</text>
-              <text x="344" y="34" font-size="10" font-weight="700" fill="#EAF1F9" text-anchor="end">압축공기·가스 누설</text>
-              <text x="18" y="184" font-size="10" font-weight="600" fill="#A9B7C9">IP54~IP65 · 휴대형 1~3 kg</text>
-              <text x="344" y="184" font-size="10" font-weight="700" fill="#7DD3FC" text-anchor="end">배전반 부분방전(아크)</text>
-            </svg>
-            <figcaption>음원 위치를 화면에 겹쳐 표시하는 휴대형 음향 카메라 개념도</figcaption>
+            <div class="shot">
+              <img src="assets/acoustic-camera.jpg" width="960" height="720" alt="휴대용 초음파 음향 카메라 제품 사진 — 전면 원형 MEMS 마이크 어레이와 음원 히트맵 LCD 화면" loading="lazy" decoding="async">
+              <span class="shot-tag">제품 실물</span>
+            </div>
+            <figure class="concept">
+              <span class="concept-label">구조 개념도</span>
+                <svg viewBox="0 0 360 190" role="img" aria-labelledby="acoustic-diagram-title acoustic-diagram-desc">
+                <title id="acoustic-diagram-title">초음파 음향 카메라 누설·부분방전 시각화 개념도</title>
+                <desc id="acoustic-diagram-desc">MEMS 초음파 마이크 어레이가 장착된 휴대형 음향 카메라로 압축공기 누설과 배전반 부분방전 위치를 촬영해, 화면에 열화상처럼 음원 위치를 색상으로 겹쳐 보여주는 구조.</desc>
+                <!-- handheld acoustic camera -->
+                <rect x="18" y="30" width="112" height="76" rx="11" fill="#0F2038" stroke="#F5A524" stroke-width="1.6"/>
+                <rect x="26" y="38" width="96" height="52" rx="6" fill="#061322" stroke="#2A4668" stroke-width="1.3"/>
+                <path d="M32 76h84" fill="none" stroke="#3E5C82" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="98" cy="64" r="17" fill="#F5A524" opacity=".2"/>
+                <circle cx="98" cy="64" r="11" fill="#F5A524" opacity=".45"/>
+                <circle cx="98" cy="64" r="5.5" fill="#FBBF24"/>
+                <text x="32" y="59" font-size="10.5" font-weight="800" fill="#FBBF24">42.6 dB</text>
+                <text x="32" y="69" font-size="7" font-weight="600" fill="#8FA2B8">누설 음원 위치</text>
+                <!-- mic array -->
+                <rect x="130" y="46" width="16" height="42" rx="5" fill="#F5A524"/>
+                <circle cx="138" cy="55" r="2" fill="#07101E"/>
+                <circle cx="138" cy="64" r="2" fill="#07101E"/>
+                <circle cx="138" cy="73" r="2" fill="#07101E"/>
+                <circle cx="138" cy="82" r="2" fill="#07101E"/>
+                <!-- handle -->
+                <rect x="54" y="106" width="40" height="46" rx="9" fill="#0F2038" stroke="#41618A" stroke-width="1.4"/>
+                <rect x="66" y="118" width="16" height="22" rx="5" fill="#1C3350"/>
+                <!-- acoustic path to microphone array -->
+                <path d="M312 70C290 90 220 94 150 72" fill="none" stroke="#7DD3FC" stroke-width="1.2" stroke-dasharray="3 5" opacity=".85"/>
+                <!-- compressed air pipe with leak -->
+                <rect x="196" y="46" width="148" height="22" rx="6" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+                <rect x="232" y="42" width="8" height="30" rx="2" fill="#41618A"/>
+                <path d="M318 68v7" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="318" cy="80" rx="5" ry="4" fill="#F5A524" opacity=".85"/>
+                <ellipse cx="318" cy="91" rx="9" ry="6" fill="#F5A524" opacity=".55"/>
+                <ellipse cx="318" cy="103" rx="13" ry="8" fill="#F5A524" opacity=".28"/>
+                <!-- electrical panel with partial discharge -->
+                <rect x="206" y="120" width="128" height="50" rx="6" fill="#0F2038" stroke="#41618A" stroke-width="1.4"/>
+                <rect x="216" y="130" width="12" height="24" rx="2" fill="#1C3350"/>
+                <rect x="233" y="130" width="12" height="24" rx="2" fill="#1C3350"/>
+                <rect x="250" y="130" width="12" height="24" rx="2" fill="#1C3350"/>
+                <rect x="267" y="130" width="12" height="24" rx="2" fill="#1C3350"/>
+                <circle cx="300" cy="142" r="13" fill="#F5A524" opacity=".18"/>
+                <path d="M292 130l7 6-5 3 7 4-5 4 8 4" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- labels -->
+                <text x="18" y="20" font-size="10.5" font-weight="800" fill="#FBBF24">MEMS 초음파 마이크 어레이 64~128채널급</text>
+                <text x="342" y="20" font-size="10.5" font-weight="800" fill="#EAF1F9" text-anchor="end">2~100 kHz</text>
+                <text x="344" y="34" font-size="10" font-weight="700" fill="#EAF1F9" text-anchor="end">압축공기·가스 누설</text>
+                <text x="18" y="184" font-size="10" font-weight="600" fill="#A9B7C9">IP54~IP65 · 휴대형 1~3 kg</text>
+                <text x="344" y="184" font-size="10" font-weight="700" fill="#7DD3FC" text-anchor="end">배전반 부분방전(아크)</text>
+              </svg>
+              <figcaption>음원 위치를 화면에 겹쳐 표시하는 휴대형 음향 카메라 개념도</figcaption>
+            </figure>
           </figure>
           <div class="auto-body">
             <div>
@@ -1346,31 +1393,38 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
       <div class="auto-grid">
         <article class="auto-card" aria-labelledby="auto-screw-title">
           <figure class="auto-visual">
-            <svg viewBox="0 0 360 190" role="img" aria-labelledby="screw-diagram-title screw-diagram-desc">
-              <title id="screw-diagram-title">3축 탁상형 자동 나사 체결기 개념도</title>
-              <desc id="screw-diagram-desc">탁상용 직교 갠트리 위 X, Y, Z 3축 캐리지에 전동 드라이버 유닛을 장착해 작업대 위 제품의 나사를 자동으로 체결하는 구조.</desc>
-              <rect x="34" y="150" width="292" height="14" rx="5" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
-              <rect x="96" y="126" width="168" height="24" rx="5" fill="#0F2238" stroke="#2A4668" stroke-width="1.4"/>
-              <circle cx="118" cy="138" r="3" fill="#F5A524"/>
-              <circle cx="146" cy="138" r="3" fill="#F5A524"/>
-              <circle cx="174" cy="138" r="3" fill="#F5A524"/>
-              <circle cx="202" cy="138" r="3" fill="#F5A524"/>
-              <circle cx="230" cy="138" r="3" fill="#F5A524"/>
-              <rect x="48" y="30" width="14" height="120" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
-              <rect x="298" y="30" width="14" height="120" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
-              <rect x="48" y="30" width="264" height="14" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
-              <rect x="164" y="44" width="44" height="34" rx="6" fill="#0F2038" stroke="#F5A524" stroke-width="1.6"/>
-              <rect x="181" y="78" width="10" height="46" rx="3" fill="#F5A524"/>
-              <rect x="177" y="124" width="18" height="6" rx="2" fill="#B8680D"/>
-              <path d="M186 130v10" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
-              <path d="M250 62v26" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="m244 84 6 6 6-6" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="250" y="54" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="middle">Z</text>
-              <text x="326" y="96" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="middle">Y</text>
-              <text x="266" y="20" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="end">X / Y / Z 3-AXIS</text>
-              <text x="180" y="180" font-size="11.5" font-weight="600" fill="#A9B7C9" text-anchor="middle">M1~M8 · 토크 1~25 kgf·cm · ±0.02 mm</text>
-            </svg>
-            <figcaption>3축 직교 로봇 + 전동 드라이버 유닛 개념도</figcaption>
+            <div class="shot">
+              <img src="assets/auto-screw.jpg" width="960" height="720" alt="3축 탁상형 자동 나사 체결기 제품 사진 — 알루미늄 프로파일 X/Y/Z 갠트리, 전동 드라이버 헤드, 나사 피더" loading="lazy" decoding="async">
+              <span class="shot-tag">제품 실물</span>
+            </div>
+            <figure class="concept">
+              <span class="concept-label">구조 개념도</span>
+                <svg viewBox="0 0 360 190" role="img" aria-labelledby="screw-diagram-title screw-diagram-desc">
+                <title id="screw-diagram-title">3축 탁상형 자동 나사 체결기 개념도</title>
+                <desc id="screw-diagram-desc">탁상용 직교 갠트리 위 X, Y, Z 3축 캐리지에 전동 드라이버 유닛을 장착해 작업대 위 제품의 나사를 자동으로 체결하는 구조.</desc>
+                <rect x="34" y="150" width="292" height="14" rx="5" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+                <rect x="96" y="126" width="168" height="24" rx="5" fill="#0F2238" stroke="#2A4668" stroke-width="1.4"/>
+                <circle cx="118" cy="138" r="3" fill="#F5A524"/>
+                <circle cx="146" cy="138" r="3" fill="#F5A524"/>
+                <circle cx="174" cy="138" r="3" fill="#F5A524"/>
+                <circle cx="202" cy="138" r="3" fill="#F5A524"/>
+                <circle cx="230" cy="138" r="3" fill="#F5A524"/>
+                <rect x="48" y="30" width="14" height="120" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+                <rect x="298" y="30" width="14" height="120" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+                <rect x="48" y="30" width="264" height="14" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+                <rect x="164" y="44" width="44" height="34" rx="6" fill="#0F2038" stroke="#F5A524" stroke-width="1.6"/>
+                <rect x="181" y="78" width="10" height="46" rx="3" fill="#F5A524"/>
+                <rect x="177" y="124" width="18" height="6" rx="2" fill="#B8680D"/>
+                <path d="M186 130v10" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+                <path d="M250 62v26" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="m244 84 6 6 6-6" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="250" y="54" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="middle">Z</text>
+                <text x="326" y="96" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="middle">Y</text>
+                <text x="266" y="20" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="end">X / Y / Z 3-AXIS</text>
+                <text x="180" y="180" font-size="11.5" font-weight="600" fill="#A9B7C9" text-anchor="middle">M1~M8 · 토크 1~25 kgf·cm · ±0.02 mm</text>
+              </svg>
+              <figcaption>3축 직교 로봇 + 전동 드라이버 유닛 개념도</figcaption>
+            </figure>
           </figure>
           <div class="auto-body">
             <div>
@@ -1401,30 +1455,37 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 
         <article class="auto-card" aria-labelledby="auto-glue-title">
           <figure class="auto-visual">
-            <svg viewBox="0 0 360 190" role="img" aria-labelledby="glue-diagram-title glue-diagram-desc">
-              <title id="glue-diagram-title">3축 탁상형 자동 접착제 도포기 개념도</title>
-              <desc id="glue-diagram-desc">탁상용 직교 갠트리 위 3축 캐리지에 도포 주사기와 노즐을 장착해 작업대 위 기판에 점, 선, 원호 모양으로 접착제를 자동 도포하는 구조.</desc>
-              <rect x="34" y="150" width="292" height="14" rx="5" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
-              <rect x="96" y="126" width="168" height="24" rx="5" fill="#0F2238" stroke="#2A4668" stroke-width="1.4"/>
-              <path d="M112 138c16-9 30-9 44 0s28 9 44 0 28-9 44 0" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="112" cy="138" r="2.6" fill="#FBBF24"/>
-              <circle cx="244" cy="138" r="2.6" fill="#FBBF24"/>
-              <rect x="48" y="30" width="14" height="120" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
-              <rect x="298" y="30" width="14" height="120" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
-              <rect x="48" y="30" width="264" height="14" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
-              <rect x="164" y="44" width="44" height="28" rx="6" fill="#0F2038" stroke="#F5A524" stroke-width="1.6"/>
-              <rect x="176" y="72" width="20" height="36" rx="5" fill="#0F2038" stroke="#38BDF8" stroke-width="1.6"/>
-              <rect x="180" y="80" width="12" height="20" rx="2" fill="#38BDF8" opacity=".72"/>
-              <path d="M182 108h8l-2 9-2 5-2-5z" fill="#F5A524"/>
-              <path d="M120 116c22-16 48 8 72-2s36-10 54 2" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5"/>
-              <path d="M250 62v26" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="m244 84 6 6 6-6" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="250" y="54" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="middle">Z</text>
-              <text x="326" y="96" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="middle">Y</text>
-              <text x="266" y="20" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="end">X / Y / Z · 티칭 펜던트</text>
-              <text x="180" y="180" font-size="11.5" font-weight="600" fill="#A9B7C9" text-anchor="middle">±0.025 mm · 500~800 mm/s · 999개 프로그램</text>
-            </svg>
-            <figcaption>3축 직교 로봇 + 정밀 도포 노즐 개념도</figcaption>
+            <div class="shot">
+              <img src="assets/auto-dispenser.jpg" width="960" height="720" alt="3축 탁상형 자동 접착제 도포기 제품 사진 — X/Y/Z 갠트리, 정밀 디스펜서 실린지·노즐, 티칭 펜던트" loading="lazy" decoding="async">
+              <span class="shot-tag">제품 실물</span>
+            </div>
+            <figure class="concept">
+              <span class="concept-label">구조 개념도</span>
+                <svg viewBox="0 0 360 190" role="img" aria-labelledby="glue-diagram-title glue-diagram-desc">
+                <title id="glue-diagram-title">3축 탁상형 자동 접착제 도포기 개념도</title>
+                <desc id="glue-diagram-desc">탁상용 직교 갠트리 위 3축 캐리지에 도포 주사기와 노즐을 장착해 작업대 위 기판에 점, 선, 원호 모양으로 접착제를 자동 도포하는 구조.</desc>
+                <rect x="34" y="150" width="292" height="14" rx="5" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+                <rect x="96" y="126" width="168" height="24" rx="5" fill="#0F2238" stroke="#2A4668" stroke-width="1.4"/>
+                <path d="M112 138c16-9 30-9 44 0s28 9 44 0 28-9 44 0" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="112" cy="138" r="2.6" fill="#FBBF24"/>
+                <circle cx="244" cy="138" r="2.6" fill="#FBBF24"/>
+                <rect x="48" y="30" width="14" height="120" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+                <rect x="298" y="30" width="14" height="120" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+                <rect x="48" y="30" width="264" height="14" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+                <rect x="164" y="44" width="44" height="28" rx="6" fill="#0F2038" stroke="#F5A524" stroke-width="1.6"/>
+                <rect x="176" y="72" width="20" height="36" rx="5" fill="#0F2038" stroke="#38BDF8" stroke-width="1.6"/>
+                <rect x="180" y="80" width="12" height="20" rx="2" fill="#38BDF8" opacity=".72"/>
+                <path d="M182 108h8l-2 9-2 5-2-5z" fill="#F5A524"/>
+                <path d="M120 116c22-16 48 8 72-2s36-10 54 2" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5"/>
+                <path d="M250 62v26" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="m244 84 6 6 6-6" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="250" y="54" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="middle">Z</text>
+                <text x="326" y="96" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="middle">Y</text>
+                <text x="266" y="20" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="end">X / Y / Z · 티칭 펜던트</text>
+                <text x="180" y="180" font-size="11.5" font-weight="600" fill="#A9B7C9" text-anchor="middle">±0.025 mm · 500~800 mm/s · 999개 프로그램</text>
+              </svg>
+              <figcaption>3축 직교 로봇 + 정밀 도포 노즐 개념도</figcaption>
+            </figure>
           </figure>
           <div class="auto-body">
             <div>
