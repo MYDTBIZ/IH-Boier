@@ -274,6 +274,12 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .cap-duty strong{display:block;font-size:clamp(1.65rem,6vw,2.05rem);font-weight:800;letter-spacing:-.045em;line-height:1.22}
 .cap-duty strong small{font-size:.48em;font-weight:700;margin-left:3px;letter-spacing:-.02em;color:var(--quiet)}
 .cap-duty-note{display:block;margin-top:1px;font-size:11px;color:var(--quiet);line-height:1.45}
+.cap-price{display:grid;gap:2px;margin-top:16px;border-radius:16px;background:var(--amber-soft);padding:13px 15px;min-width:0}
+.cap-price-label{font-size:11.5px;font-weight:800;color:var(--amber-strong);letter-spacing:-.01em}
+.cap-price strong{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+.cap-price-alt{font-size:13px;font-weight:700;line-height:1.55;color:var(--text)}
+.cap-price-alt strong{font-weight:800;color:var(--amber-strong)}
+.cap-price-note{font-size:12px;color:var(--quiet);line-height:1.5}
 .spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
 .spec-grid div{background:var(--fill);border-radius:14px;padding:11px 13px;min-width:0}
 .spec-grid dt{font-size:11px;font-weight:600;color:var(--quiet);line-height:1.4}
@@ -659,10 +665,10 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
           <a class="btn btn-ghost-light" href="#categories">취급 품목 둘러보기</a>
         </div>
         <dl class="hero-specs">
-          <div><dt>실측 열효율</dt><dd>98%+</dd></div>
-          <div><dt>온도 제어</dt><dd>±0.3℃</dd></div>
+          <div><dt>실측 열효율</dt><dd>95%+</dd></div>
+          <div><dt>온도 정밀도</dt><dd>±3℃</dd></div>
           <div><dt>전원 사양</dt><dd>380V · 60Hz</dd></div>
-          <div><dt>보호 등급</dt><dd>IP54</dd></div>
+          <div><dt>작동 주파수</dt><dd>10~20kHz</dd></div>
         </dl>
       </div>
 
@@ -732,7 +738,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
             <path d="M240 97v28" fill="none" stroke="#F5A524" stroke-width="1.5" stroke-dasharray="3 5"/>
             <circle cx="240" cy="133" r="3.5" fill="#F5A524"/>
 
-            <text x="240" y="316" font-size="18" font-weight="800" fill="#EAF1F9" text-anchor="middle">발열체 · 탄소강 / SUS304</text>
+            <text x="240" y="316" font-size="18" font-weight="800" fill="#EAF1F9" text-anchor="middle">발열체 · 탄소강</text>
             <text x="240" y="338" font-size="14.5" font-weight="500" fill="#A9B7C9" text-anchor="middle">통수부의 물과 전기를 분리한 구조</text>
             <path d="M240 268v22" fill="none" stroke="#8FA6C2" stroke-width="1.5" stroke-dasharray="3 5"/>
             <circle cx="240" cy="264" r="3.5" fill="#8FA6C2"/>
@@ -781,7 +787,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
       <div class="section-head">
         <span class="eyebrow">01 · 열·에너지 설비</span>
         <h2 class="section-title" id="boiler-title">IH 유도가열 온수보일러 (30~800kW)</h2>
-        <p class="section-lead">30kW부터 800kW까지 현장 용량을 선택하면 시간당 가열 능력과 주요 사양, 추천 적용처를 바로 확인할 수 있습니다. 모든 모델은 한국 3상 380V 60Hz 사양을 기준으로 설계합니다.</p>
+        <p class="section-lead">30kW부터 800kW까지 현장 용량을 선택하면 시간당 가열 능력과 실제 확인된 사양, 한국 B2B 도입 참고가, 추천 적용처를 바로 확인할 수 있습니다. 모든 모델은 한국 3상 380V 60Hz 사양을 기준으로 설계합니다.</p>
       </div>
 
       <div class="lineup-shell">
@@ -822,12 +828,19 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
             </header>
             <dl class="spec-grid">
               <div><dt>정격 출력</dt><dd>30 kW</dd></div>
-              <div><dt>발열체</dt><dd>탄소강 · SUS304</dd></div>
-              <div><dt>전력 변환</dt><dd>인피니언 IGBT</dd></div>
-              <div><dt>제어 방식</dt><dd>PLC + HMI (±0.3℃)</dd></div>
-              <div><dt>보호 등급</dt><dd>IP54</dd></div>
+              <div><dt>발열체</dt><dd>탄소강</dd></div>
+              <div><dt>전력 변환</dt><dd>Infineon IGBT (2~8개)</dd></div>
+              <div><dt>작동 주파수</dt><dd>10 ~ 20 kHz</dd></div>
+              <div><dt>코일 냉각</dt><dd>공랭식</dd></div>
+              <div><dt>실측 열효율</dt><dd>95% 이상</dd></div>
+              <div><dt>제어 · 정밀도</dt><dd>PLC + HMI · ±3℃</dd></div>
               <div><dt>전원 사양</dt><dd>3상 380V / 60Hz</dd></div>
             </dl>
+            <div class="cap-price">
+              <span class="cap-price-label">한국 B2B 도입 참고가 · VAT·설치 별도</span>
+              <strong>약 600만 ~ 800만 원대</strong>
+              <span class="cap-price-note">120kW 실견적 기준 비례 환산 참고 · 통관·운송·기술중개 포함</span>
+            </div>
             <div class="cap-use">
               <h4>추천 적용처</h4>
               <p>소형 세차장 1~2베이, 소형 숙소·식당, 개인 사우나, 소규모 세척수 가열</p>
@@ -849,12 +862,19 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
             </header>
             <dl class="spec-grid">
               <div><dt>정격 출력</dt><dd>60 kW</dd></div>
-              <div><dt>발열체</dt><dd>탄소강 · SUS304</dd></div>
-              <div><dt>전력 변환</dt><dd>인피니언 IGBT</dd></div>
-              <div><dt>제어 방식</dt><dd>PLC + HMI (±0.3℃)</dd></div>
-              <div><dt>보호 등급</dt><dd>IP54</dd></div>
+              <div><dt>발열체</dt><dd>탄소강</dd></div>
+              <div><dt>전력 변환</dt><dd>Infineon IGBT (2~8개)</dd></div>
+              <div><dt>작동 주파수</dt><dd>10 ~ 20 kHz</dd></div>
+              <div><dt>코일 냉각</dt><dd>공랭식</dd></div>
+              <div><dt>실측 열효율</dt><dd>95% 이상</dd></div>
+              <div><dt>제어 · 정밀도</dt><dd>PLC + HMI · ±3℃</dd></div>
               <div><dt>전원 사양</dt><dd>3상 380V / 60Hz</dd></div>
             </dl>
+            <div class="cap-price">
+              <span class="cap-price-label">한국 B2B 도입 참고가 · VAT·설치 별도</span>
+              <strong>약 1,100만 ~ 1,400만 원대</strong>
+              <span class="cap-price-note">120kW 실견적 기준 비례 환산 참고 · 통관·운송·기술중개 포함</span>
+            </div>
             <div class="cap-use">
               <h4>추천 적용처</h4>
               <p>목욕탕·수영장 보조 가열, 소규모 공장 세척수, 기숙사·다가구, 축산 온수</p>
@@ -876,12 +896,20 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
             </header>
             <dl class="spec-grid">
               <div><dt>정격 출력</dt><dd>100 kW</dd></div>
-              <div><dt>발열체</dt><dd>탄소강 · SUS304</dd></div>
-              <div><dt>전력 변환</dt><dd>인피니언 IGBT</dd></div>
-              <div><dt>제어 방식</dt><dd>PLC + HMI (±0.3℃)</dd></div>
-              <div><dt>보호 등급</dt><dd>IP54</dd></div>
+              <div><dt>발열체</dt><dd>탄소강</dd></div>
+              <div><dt>전력 변환</dt><dd>Infineon IGBT (2~8개)</dd></div>
+              <div><dt>작동 주파수</dt><dd>10 ~ 20 kHz</dd></div>
+              <div><dt>코일 냉각</dt><dd>공랭식</dd></div>
+              <div><dt>실측 열효율</dt><dd>95% 이상</dd></div>
+              <div><dt>제어 · 정밀도</dt><dd>PLC + HMI · ±3℃</dd></div>
               <div><dt>전원 사양</dt><dd>3상 380V / 60Hz</dd></div>
             </dl>
+            <div class="cap-price">
+              <span class="cap-price-label">한국 B2B 도입 참고가 · VAT·설치 별도</span>
+              <strong>약 1,800만 ~ 2,100만 원대</strong>
+              <span class="cap-price-alt">표준 120kW (1 t/h, 20→95℃) <strong>약 2,100만 ~ 2,400만 원대</strong></span>
+              <span class="cap-price-note">120kW 실견적 반영 · 통관·관세·국내 운송·기술중개 포함</span>
+            </div>
             <div class="cap-use">
               <h4>추천 적용처</h4>
               <p>공장 공정수·세척수, 다중 베이 세차장, 양식장·축사, 수영장 본체 가열</p>
@@ -903,12 +931,20 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
             </header>
             <dl class="spec-grid">
               <div><dt>정격 출력</dt><dd>200~800 kW (모듈)</dd></div>
-              <div><dt>발열체</dt><dd>탄소강 · SUS304</dd></div>
-              <div><dt>전력 변환</dt><dd>인피니언 IGBT</dd></div>
-              <div><dt>제어 방식</dt><dd>PLC + HMI (±0.3℃)</dd></div>
-              <div><dt>보호 등급</dt><dd>IP54</dd></div>
+              <div><dt>발열체</dt><dd>탄소강</dd></div>
+              <div><dt>전력 변환</dt><dd>Infineon IGBT (2~8개)</dd></div>
+              <div><dt>작동 주파수</dt><dd>10 ~ 20 kHz</dd></div>
+              <div><dt>코일 냉각</dt><dd>공랭식</dd></div>
+              <div><dt>실측 열효율</dt><dd>95% 이상</dd></div>
+              <div><dt>제어 · 정밀도</dt><dd>PLC + HMI · ±3℃</dd></div>
               <div><dt>전원 사양</dt><dd>3상 380V / 60Hz</dd></div>
             </dl>
+            <div class="cap-price">
+              <span class="cap-price-label">한국 B2B 도입 참고가 · VAT·설치 별도</span>
+              <strong>360kW (3 t/h) 약 5,600만 ~ 6,300만 원대</strong>
+              <span class="cap-price-alt">200~300kW <strong>360kW 기준 비례 환산 참고</strong> · 500kW 이상 모듈 구성은 별도 견적</span>
+              <span class="cap-price-note">360kW 실견적 반영 · 통관·관세·국내 운송·기술중개 포함</span>
+            </div>
             <div class="cap-use">
               <h4>추천 적용처</h4>
               <p>대형 플랜트 공정수, 지역 난방·대형 수영장, 대용량 축사·양식장, 복수 설비 통합 가열</p>
@@ -921,9 +957,9 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
       <div class="lineup-meta">
         <div class="notice">
           <svg aria-hidden="true"><use href="#i-info"></use></svg>
-          <p><strong>현재 해외 우수 제조사 3곳 정식 FOB/CIF 견적 회신 반영 예정 (국내 현장 설치·시운전·KC 확인 별도 협의).</strong> 위 사양은 제조사 공개 카탈로그를 기준으로 정리한 초안이며, 확정 견적 단계에서 최종 사양서와 인증 자료를 함께 안내드립니다.</p>
+          <p><strong>실제 해외 제조사 정식 견적 회신으로 확인된 사양과 견적을 반영했습니다.</strong> 120kW(1 t/h)·360kW(3 t/h)는 실견적 기준 한국 B2B 도입 참고가이며, 부가세(VAT)·현장 설치·배관 공사·시운전·KC 및 압력용기 인증은 별도 협의입니다. 30~100kW와 200~800kW 구간은 실견적 기준 비례 환산 참고치로, 확정 견적 단계에서 최종 사양서와 인증 자료를 함께 안내드립니다.</p>
         </div>
-        <p class="fineprint">※ 가열량은 입수 15℃ 기준 ΔT 20~50℃, 직수·순환형 조건을 전제로 한 환산치입니다. 실제 온수 생산량은 입수 온도, 설정 온도, 배관 손실, 가동 방식에 따라 달라집니다.</p>
+        <p class="fineprint">※ 참고 도입가는 20℃→95℃ 연속 운전 기준 실견적에 관세·수입 통관·국내 운송·기술중개 마진을 반영한 B2B 공급 참고가(VAT 별도)이며, 환율·사양·옵션·수량에 따라 달라집니다. 현장 설치·배관·시운전·인증 비용은 별도입니다. 가열량은 입수 15℃ 기준 ΔT 20~50℃, 직수·순환형 조건을 전제로 한 환산치이며 실제 온수 생산량은 입수 온도, 설정 온도, 배관 손실, 가동 방식에 따라 달라집니다.</p>
       </div>
     </div>
   </section>
@@ -960,8 +996,8 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
             <svg class="strength-icon" aria-hidden="true"><use href="#i-gauge"></use></svg>
             <span class="strength-num">03</span>
           </div>
-          <h3>98%+ 실측 열효율 · 380V 60Hz</h3>
-          <p>한국 3상 380V 60Hz 전원에 맞춘 맞춤 사양입니다. 인피니언 IGBT와 PLC 제어로 부하가 변해도 설정 온도를 안정적으로 유지합니다.</p>
+          <h3>95%+ 실측 효율 · 380V 60Hz</h3>
+          <p>한국 3상 380V 60Hz 전원에 맞춘 맞춤 사양입니다. Infineon IGBT(10~20kHz)와 PLC+HMI 제어로 부하가 변해도 설정 온도를 ±3℃ 안에서 안정적으로 유지합니다.</p>
           <span class="strength-tag">한국 3상 380V 60Hz 맞춤</span>
         </article>
       </div>
@@ -1012,12 +1048,12 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
         <div class="calc-results">
           <div class="result-card">
             <p class="result-label">예상 월간 절감액</p>
-            <p class="result-main" aria-live="polite" aria-atomic="true"><strong id="savingsMonth">609,681</strong><span>원</span></p>
-            <p class="result-sub">연간 약 <strong id="savingsYear">7,316,177</strong>원 절감 추정</p>
+            <p class="result-main" aria-live="polite" aria-atomic="true"><strong id="savingsMonth">564,896</strong><span>원</span></p>
+            <p class="result-sub">연간 약 <strong id="savingsYear">6,778,748</strong>원 절감 추정</p>
 
             <div class="compare">
               <div class="compare-row">
-                <div class="compare-top"><span>IH 유도가열<em>효율 98%</em></span><strong id="ihCost">1,418,214원</strong></div>
+                <div class="compare-top"><span>IH 유도가열<em>효율 95%</em></span><strong id="ihCost">1,463,000원</strong></div>
                 <div class="bar"><span class="bar-fill bar-ih" id="ihBar"></span></div>
               </div>
               <div class="compare-row">
@@ -1036,7 +1072,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
             <ul>
               <li>열량: 온수 1톤을 1℃ 올리는 데 약 1.16kWh (물 비열 4.18kJ/kg·℃ 기준)</li>
               <li>업종별 가정: 세차장 ΔT 30℃ · 목욕탕·수영장 45℃ · 양식장·축사 20℃ · 공장·기숙사 40℃ (입수 15℃ 기준)</li>
-              <li>IH 유도가열 열효율 98% · 전력 133원/kWh 가정 (일반용 평균, 계약종별·계절·시간대에 따라 다름)</li>
+              <li>IH 유도가열 열효율 95% (제조사 실측 기준) · 전력 133원/kWh 가정 (일반용 평균, 계약종별·계절·시간대에 따라 다름)</li>
               <li>등유 1,600원/L · 9.7kWh/L · 효율 85% / LPG 1,600원/kg · 12.8kWh/kg · 효율 85% (배달비·마진 일부 반영 가정)</li>
               <li>구형 전열봉 효율 80% 가정 (스케일·노후에 따른 효율 저하 반영) · 월 30일 기준</li>
               <li>연료 단가는 2026년 12월 기준 오피넷 실내등유 약 1,550원/L 등을 참고한 가정치입니다.</li>
@@ -1725,7 +1761,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
     rod: { label: '구형 전열봉', price: null, energy: null, eff: 0.80, effLabel: '효율 80% 가정' }
   };
   var ELEC_PRICE = 133;   // 원/kWh (가정)
-  var IH_EFF = 0.98;
+  var IH_EFF = 0.95;
   var DAYS = 30;
   var HOURS_PER_DAY = 10;
 
