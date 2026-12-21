@@ -346,13 +346,15 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 /* ---------- Flow meter ---------- */
 .flow-layout{display:grid;gap:16px;min-width:0}
 @media (min-width:920px){.flow-layout{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;align-items:stretch}}
+.flow-visual-wrap{min-width:0}
+@media (min-width:920px){.flow-visual-wrap{position:relative}.flow-visual{position:sticky;top:88px}}
 .flow-visual{
   display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;
   background:radial-gradient(520px 300px at 80% 0%,rgba(245,165,36,.16),transparent 62%),linear-gradient(155deg,#071223 0%,#0C2039 100%);
   color:var(--on-navy);border-radius:var(--radius-lg);padding:16px 16px 18px;
   border:1px solid rgba(255,255,255,.08);
 }
-.flow-visual svg{width:100%;height:auto;margin-block:auto}
+.flow-visual svg{width:100%;height:auto}
 .flow-visual text{font-family:inherit}
 .flow-visual figcaption{font-size:11.5px;color:#8FA2B8;text-align:center;line-height:1.55;margin-top:2px;padding:0 6px}
 .flow-badge{
@@ -933,6 +935,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
       </div>
 
       <div class="flow-layout">
+        <div class="flow-visual-wrap">
         <figure class="flow-visual">
           <span class="flow-badge"><span class="pulse-dot" aria-hidden="true"></span>TDS-100H 계열 · 외벽 부착형</span>
           <svg viewBox="0 0 480 342" role="img" aria-labelledby="flow-diagram-title flow-diagram-desc">
@@ -998,6 +1001,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
           </svg>
           <figcaption>외벽 부착형 초음파 유량계 측정 개념도 · 센서 2개를 배관 외벽에 클램프로 고정해 초음파 시간차로 유량을 계산합니다</figcaption>
         </figure>
+        </div>
 
         <div class="flow-card">
           <div>
