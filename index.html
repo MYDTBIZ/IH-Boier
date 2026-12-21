@@ -153,6 +153,11 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .btn-ghost-light:hover{background:rgba(255,255,255,.13)}
 .btn-outline{background:var(--card);color:var(--text);border:1.5px solid var(--line)}
 .btn-outline:hover{border-color:var(--amber-strong)}
+/* 카카오톡 오픈채팅 1순위 문의 버튼 — 카카오 옐로우/다크 */
+.btn-kakao{background:#FEE500;color:#191919;padding-inline:18px}
+.btn-kakao:hover{filter:brightness(.96)}
+.btn-kakao:focus-visible{outline-color:var(--text)}
+.btn-kakao svg{width:20px;height:20px}
 
 /* ---------- Hero ---------- */
 .hero{
@@ -549,11 +554,22 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .form-field input::placeholder{color:var(--faint);font-weight:400;font-size:14.5px}
 .form-field input:hover,.form-field select:hover{background:var(--fill-2)}
 .form-field input:focus,.form-field select:focus{outline:none;border-color:var(--amber-strong);background:var(--card)}
+.form-field textarea{
+  width:100%;min-height:88px;padding:12px 15px;border-radius:14px;
+  border:2px solid transparent;background:var(--fill);color:var(--text);
+  font-size:16px;font-weight:500;line-height:1.55;resize:vertical;
+  transition:border-color .15s,background-color .15s;
+}
+.form-field textarea::placeholder{color:var(--faint);font-weight:400;font-size:14.5px}
+.form-field textarea:hover{background:var(--fill-2)}
+.form-field textarea:focus{outline:none;border-color:var(--amber-strong);background:var(--card)}
+.form-field-full{grid-column:1/-1}
 .select-wrap{position:relative}
 .select-wrap select{padding-right:42px;cursor:pointer}
 .select-chevron{position:absolute;right:15px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--quiet);pointer-events:none}
 .form-actions{display:grid;gap:10px;margin-top:21px}
 @media (min-width:560px){.form-actions{grid-template-columns:1fr 1fr}}
+.form-actions .form-kakao{grid-column:1/-1}
 .form-status{margin-top:14px;font-size:12.5px;line-height:1.65;color:var(--quiet)}
 .form-status.is-error{color:var(--danger);font-weight:700}
 .form-note{margin-top:6px;font-size:11.5px;line-height:1.6;color:var(--faint)}
@@ -580,8 +596,26 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
   .quote-layout{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:52px;align-items:start}
 }
 
+/* ---------- 카톡 오픈채팅 플로팅 버튼 ---------- */
+.kakao-float{
+  position:fixed;
+  right:max(16px,env(safe-area-inset-right));
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  z-index:60;
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:54px;padding:0 18px;border-radius:999px;
+  background:#FEE500;color:#191919;
+  font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;
+  box-shadow:0 10px 26px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);
+  transition:transform .12s ease-out,filter .15s;
+}
+.kakao-float:hover{filter:brightness(.96)}
+.kakao-float:active{transform:scale(.96)}
+.kakao-float:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.kakao-float svg{width:22px;height:22px;flex:0 0 auto}
+
 /* ---------- Footer ---------- */
-.site-footer{background:#060F1C;color:#A9B7C9;border-top:1px solid rgba(255,255,255,.06);padding:38px 0 calc(34px + env(safe-area-inset-bottom))}
+.site-footer{background:#060F1C;color:#A9B7C9;border-top:1px solid rgba(255,255,255,.06);padding:38px 0 calc(104px + env(safe-area-inset-bottom))}
 .footer-inner{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .footer-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:14.5px;letter-spacing:-.02em}
 .footer-brand .brand-mark{width:30px;height:30px}
@@ -626,6 +660,12 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
     <symbol id="i-check" viewBox="0 0 24 24">
       <path d="m5 12.6 4.4 4.4L19 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path d="M12 3.8c-4.7 0-8.4 3-8.4 6.8 0 2.1 1.1 4 3 5.3l-.8 3.1a.6.6 0 0 0 .9.6l3.4-2.2c.6.1 1.3.1 1.9.1 4.7 0 8.4-3 8.4-6.9s-3.7-6.8-8.4-6.8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <circle cx="8.2" cy="10.7" r="1.05" fill="currentColor"/>
+      <circle cx="12" cy="10.7" r="1.05" fill="currentColor"/>
+      <circle cx="15.8" cy="10.7" r="1.05" fill="currentColor"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -661,7 +701,8 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
         <h1 id="hero-title">플랜트 현장의 <span class="hl">열·배관·계측·자동화</span> 설비를 한 곳에서</h1>
         <p class="hero-sub">IH 유도가열 온수보일러(30~800kW)부터 파이프 베벨링 머신, 초음파 유량계·음향 카메라, 3축 자동화 설비까지 — 열·에너지 설비, 배관·시공 장비, 계측·안전 진단, 공장 자동화(FA) 4개 분야를 플랜트 배관·시운전 전문 엔지니어가 현장 조건에 맞춰 직접 사양 설계와 도입을 지원합니다.</p>
         <div class="hero-actions">
-          <a class="btn btn-amber" href="#calculator">절감액 계산해 보기 <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/smau5o2i" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-chat"></use></svg>카카오톡 오픈채팅으로 바로 문의하기</a>
+          <a class="btn btn-ghost-light" href="#calculator">절감액 계산해 보기 <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
           <a class="btn btn-ghost-light" href="#categories">취급 품목 둘러보기</a>
         </div>
         <dl class="hero-specs">
@@ -1600,7 +1641,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
       <div class="section-head quote-head">
         <span class="eyebrow">견적 문의</span>
         <h2 class="section-title" id="quote-title">현장에 맞는 보일러·배관·계측기·자동화 설비 사양과 견적을 받아보세요</h2>
-        <p class="section-lead">업체 정보와 관심 품목, 필요 사양을 남겨주시면 확인 후 사양과 예상 견적을 안내드립니다. 입력 내용은 자동 저장되며, 아래 버튼으로 메일을 바로 보내거나 Pickle에 정리를 요청할 수 있습니다.</p>
+        <p class="section-lead">업체 정보와 관심 품목, 필요 사양을 남겨주시면 확인 후 사양과 예상 견적을 안내드립니다. 입력 내용은 자동 저장되며, 아래 버튼으로 카카오톡 오픈채팅에 바로 문의하거나 메일을 보낼 수 있습니다.</p>
         <ul class="quote-points">
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>01 열·에너지 설비 — 30~800kW 용량별 맞춤 사양 제안, 해외 우수 제조사 FOB/CIF 비교 견적</li>
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>01 열·에너지 설비 — 국내 현장 설치·시운전·KC 확인 별도 협의</li>
@@ -1663,26 +1704,33 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
             <label for="contact">연락처</label>
             <input id="contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="휴대전화 또는 사무실 전화" data-key="quote.contact">
           </div>
+          <div class="form-field form-field-full">
+            <label for="memo">요청 메모 (선택)</label>
+            <textarea id="memo" name="memo" rows="3" placeholder="예: 세차장용 100kW, 납기·설치 조건도 함께 알고 싶습니다." data-key="quote.memo"></textarea>
+          </div>
         </div>
 
         <div class="form-actions">
-          <a class="btn btn-amber" id="mailtoBtn" href="mailto:qkrehdxor81a@gmail.com">메일로 견적 요청하기</a>
+          <a class="btn btn-kakao form-kakao" id="kakaoBtn" href="https://open.kakao.com/o/smau5o2i" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-chat"></use></svg>카카오톡 오픈채팅으로 바로 문의하기</a>
+          <a class="btn btn-outline" id="mailtoBtn" href="mailto:qkrehdxor81a@gmail.com">메일로 견적 요청하기</a>
           <a class="btn btn-outline" id="promptBtn" href="prompt:IH 유도가열 보일러 견적 요청 정리해줘">Pickle로 견적 정리 요청</a>
         </div>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite">입력 내용은 자동 저장됩니다. 메일로 보내려면 ‘메일로 견적 요청하기’를 눌러 주세요.</p>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite">입력 내용은 자동 저장됩니다. ‘카카오톡 오픈채팅으로 바로 문의하기’를 누르면 작성 내용이 클립보드에 복사되며 오픈채팅이 열립니다.</p>
         <div class="mail-fallback" id="mailFallback" hidden>
           <div class="mail-fallback-head">
-            <strong>메일 앱이 자동으로 열리지 않으면</strong>
-            <button type="button" class="copy-btn" id="copyMailBtn">메일 내용 복사</button>
+            <strong id="fallbackTitle">메일 앱이 자동으로 열리지 않으면</strong>
+            <button type="button" class="copy-btn" id="copyMailBtn">내용 복사</button>
           </div>
-          <p class="mail-fallback-hint">아래 내용을 복사해 <strong>qkrehdxor81a@gmail.com</strong>으로 보내주세요.</p>
-          <textarea id="mailPreview" readonly rows="7" aria-label="메일로 보낼 제목과 본문"></textarea>
+          <p class="mail-fallback-hint" id="fallbackHint">아래 내용을 복사해 <strong>qkrehdxor81a@gmail.com</strong>으로 보내주세요.</p>
+          <textarea id="mailPreview" readonly rows="7" aria-label="문의 내용"></textarea>
         </div>
         <p class="form-note">Pickle 앱에서 ‘Pickle로 견적 정리 요청’을 누르면, 저장된 입력 내용을 바탕으로 견적 요청 정리를 요청할 수 있습니다.</p>
       </form>
     </div>
   </section>
 </main>
+
+<a class="kakao-float" href="https://open.kakao.com/o/smau5o2i" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-chat"></use></svg><span>카톡 견적 문의</span></a>
 
 <footer class="site-footer">
   <div class="container footer-inner">
@@ -1695,7 +1743,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
       </svg>
       <span>산업기계</span>
     </div>
-    <p class="footer-line">한국 산업기계 수입·기술중개 · 담당 Mr. Park · 문의 qkrehdxor81a@gmail.com</p>
+    <p class="footer-line">한국 산업기계 수입·기술중개 · 담당 Mr. Park · 문의 qkrehdxor81a@gmail.com · <a href="https://open.kakao.com/o/smau5o2i" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅</a></p>
     <p class="footer-copy">© 2026 산업기계 · 보일러·배관·계측기·공장 자동화 종합 기술중개</p>
   </div>
 </footer>
@@ -1927,6 +1975,8 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
   var capacityEl = $('#capacity');
   var capacityLabel = $('#capacityLabel');
   var contactEl = $('#contact');
+  var memoEl = $('#memo');
+  var kakaoBtn = $('#kakaoBtn');
   var mailtoBtn = $('#mailtoBtn');
   var promptBtn = $('#promptBtn');
   var formStatus = $('#formStatus');
@@ -1934,6 +1984,11 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
   var mailFallback = $('#mailFallback');
   var mailPreview = $('#mailPreview');
   var copyMailBtn = $('#copyMailBtn');
+  var fallbackTitle = $('#fallbackTitle');
+  var fallbackHint = $('#fallbackHint');
+  var fallbackTitleDefault = fallbackTitle.textContent;
+  var fallbackHintDefault = fallbackHint.innerHTML;
+  var fallbackMode = 'mail';
 
   $$('[data-key]', form).forEach(function(el){
     var saved = store.get(el.getAttribute('data-key'));
@@ -1945,7 +2000,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
         formStatus.classList.remove('is-error');
         formStatus.textContent = defaultStatus;
       }
-      if (!mailFallback.hidden) renderMailPreview();
+      if (!mailFallback.hidden) renderFallbackPreview();
       syncMailtoHref();
     });
   });
@@ -1956,7 +2011,8 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
       interest: interestEl.value,
       industry: industryEl.value,
       capacity: capacityEl.value.trim(),
-      contact: contactEl.value.trim()
+      contact: contactEl.value.trim(),
+      memo: memoEl.value.trim()
     };
   }
 
@@ -1987,6 +2043,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
       '· ' + meta.field + ': ' + (f.capacity || '-'),
       '· 연락처: ' + (f.contact || '-')
     ];
+    if (f.memo) lines.push('· 요청 메모: ' + f.memo.replace(/\s*\r?\n\s*/g, ' / '));
     if (calcUsed && isBoilerItem()) {
       var c = compute();
       lines.push(
@@ -2005,8 +2062,61 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
     };
   }
 
-  function renderMailPreview(){
-    mailPreview.value = buildMail().text;
+  function buildKakaoText(){
+    var f = getFormData();
+    var meta = currentMeta();
+    var lines = [
+      '[산업기계 견적 문의]',
+      '관심 품목: ' + (f.interest || '-')
+    ];
+    if (f.company) lines.push('업체명/지역: ' + f.company);
+    if (f.industry) lines.push('업종: ' + f.industry);
+    if (f.capacity) lines.push(meta.field + ': ' + f.capacity);
+    if (f.contact) lines.push('연락처: ' + f.contact);
+    if (f.memo) lines.push('요청 메모: ' + f.memo.replace(/\s*\r?\n\s*/g, ' / '));
+    if (calcUsed && isBoilerItem()) {
+      var c = compute();
+      lines.push(
+        '',
+        '[절감 계산기 조건]',
+        '업종: ' + INDS[state.industry].label + ' / 일일 온수 사용량: ' + state.usage + '톤 / 현재 열원: ' + SRCS[state.source].label,
+        '예상 월간 절감액: 약 ' + fmt.format(Math.round(c.saveMonth)) + '원 (연간 약 ' + fmt.format(Math.round(c.saveYear)) + '원)'
+      );
+    }
+    return lines.join('\n');
+  }
+
+  function renderFallbackPreview(){
+    mailPreview.value = fallbackMode === 'kakao' ? buildKakaoText() : buildMail().text;
+  }
+
+  function copyToClipboard(text, done){
+    var fallback = function(){
+      var ok = false;
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      try {
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        ok = !!document.execCommand('copy');
+      } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      try {
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+        return;
+      } catch (e) {}
+    }
+    fallback();
   }
 
   function syncMailtoHref(){
@@ -2015,6 +2125,27 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
   }
 
   interestEl.addEventListener('change', updateInterestUI);
+
+  kakaoBtn.addEventListener('click', function(){
+    var text = buildKakaoText();
+    var handled = false;
+    copyToClipboard(text, function(ok){
+      if (handled) return;
+      handled = true;
+      formStatus.classList.remove('is-error');
+      if (ok) {
+        mailFallback.hidden = true;
+        formStatus.textContent = '선택한 품목·사양·메모를 클립보드에 복사했습니다. 열린 카카오톡 오픈채팅 창에서 붙여넣기(Ctrl+V · 모바일은 길게 눌러 붙여넣기) 해 주세요.';
+      } else {
+        fallbackMode = 'kakao';
+        fallbackTitle.textContent = '자동으로 복사되지 않았어요';
+        fallbackHint.textContent = '아래 내용을 길게 눌러 전체 선택·복사한 뒤 카카오톡 오픈채팅 창에 붙여넣어 주세요.';
+        mailPreview.value = text;
+        mailFallback.hidden = false;
+        formStatus.textContent = '카카오톡 오픈채팅으로 연결합니다. 아래 내용을 복사해 붙여넣어 주세요.';
+      }
+    });
+  });
 
   mailtoBtn.addEventListener('click', function(e){
     var f = getFormData();
@@ -2028,6 +2159,9 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
       return;
     }
     var mail = buildMail();
+    fallbackMode = 'mail';
+    fallbackTitle.textContent = fallbackTitleDefault;
+    fallbackHint.innerHTML = fallbackHintDefault;
     mailPreview.value = mail.text;
     mailFallback.hidden = false;
     formStatus.classList.remove('is-error');
@@ -2043,7 +2177,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
       ok = !!document.execCommand('copy');
     } catch (e) { ok = false; }
     copyMailBtn.textContent = ok ? '복사됨' : '전체 선택됨 · 길게 눌러 복사';
-    window.setTimeout(function(){ copyMailBtn.textContent = '메일 내용 복사'; }, 2200);
+    window.setTimeout(function(){ copyMailBtn.textContent = '내용 복사'; }, 2200);
   });
 
   /* ---------------- Calculator -> Quote bridge ---------------- */
