@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07101E">
-<meta name="description" content="전열봉 스케일 고장 없는 전자기 유도(IH) 산업용 온수보일러와 외벽 부착형 휴대용 초음파 유량계(TDS-100H 계열). 물과 전기를 완전히 분리한 비접촉 유도가열, 30~800kW 맞춤 사양 설계와 계측기 기술중개·설치 지원.">
-<title>IH 유도가열 온수보일러 · 초음파 유량계 기술중개</title>
+<meta name="description" content="전열봉 스케일 고장 없는 전자기 유도(IH) 산업용 온수보일러(30~800kW), 외벽 부착형 휴대용 초음파 유량계(TDS-100H 계열), 3축 탁상형 자동 나사 체결기·접착제 도포기 기술중개와 설비 도입 지원.">
+<title>IH 유도가열 보일러 · 초음파 유량계 · 3축 자동화 설비 기술중개</title>
 <style>
 /* ============================================================
    IH 유도가열 온수보일러 · 기술중개 (단일 파일 랜딩 페이지)
@@ -110,7 +110,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:15.5px;letter-spacing:-.03em;line-height:1.2;min-width:0}
 .brand-mark{width:34px;height:34px;flex:0 0 auto}
 .brand small{display:block;margin-top:2px;font-size:10.5px;font-weight:500;color:var(--on-navy-quiet);letter-spacing:-.01em}
-.nav{display:none;align-items:center;gap:26px;font-size:14px;font-weight:600;color:var(--on-navy-quiet);letter-spacing:-.02em}
+.nav{display:none;align-items:center;gap:20px;font-size:14px;font-weight:600;color:var(--on-navy-quiet);letter-spacing:-.02em}
 .nav a{padding:10px 0;transition:color .15s}
 .nav a:hover{color:#fff}
 .header-cta{
@@ -295,6 +295,53 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .notice svg{flex:0 0 auto;width:22px;height:22px;color:var(--amber-strong);margin-top:1px}
 .notice strong{font-weight:800}
 .fineprint{font-size:12px;line-height:1.65;color:var(--quiet);padding:0 2px}
+
+/* ---------- Category strip ---------- */
+.category-strip{padding:26px 0 0;background:var(--ground)}
+.category-grid{display:grid;gap:10px}
+@media (min-width:760px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.category-card{
+  position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 42px 16px 16px;
+  transition:border-color .15s,transform .12s ease-out;
+}
+.category-card:hover{border-color:var(--amber-strong)}
+.category-card:active{transform:scale(.985)}
+.category-num{font-size:11px;font-weight:800;color:var(--amber-strong);letter-spacing:.08em;line-height:1.4}
+.category-card strong{font-size:15.5px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+.category-desc{font-size:12.5px;color:var(--quiet);line-height:1.5}
+.category-arrow{position:absolute;right:15px;top:17px;width:18px;height:18px;color:var(--faint)}
+.category-strip + .section{padding-top:54px}
+@media (min-width:900px){.category-strip + .section{padding-top:76px}}
+
+/* ---------- Automation equipment ---------- */
+.auto-grid{display:grid;gap:16px;min-width:0}
+@media (min-width:900px){.auto-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+.auto-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;min-width:0}
+.auto-visual{
+  margin:0;padding:14px 14px 11px;
+  background:radial-gradient(420px 220px at 82% 0%,rgba(245,165,36,.15),transparent 62%),linear-gradient(155deg,#071223 0%,#0C2039 100%);
+  color:var(--on-navy);border-bottom:1px solid var(--line);
+}
+.auto-visual svg{width:100%;height:auto}
+.auto-visual text{font-family:inherit}
+.auto-visual figcaption{font-size:11px;color:#8FA2B8;text-align:center;line-height:1.5;margin-top:2px}
+.auto-body{display:grid;gap:15px;padding:20px 18px 22px;align-content:start;flex:1;min-width:0}
+@media (min-width:600px){.auto-body{padding:24px 24px 26px}}
+.auto-body .cap-tier{margin-bottom:4px}
+.auto-title{font-size:clamp(1.2rem,3.6vw,1.5rem);font-weight:800;letter-spacing:-.035em;line-height:1.3;text-wrap:balance}
+.auto-sub{margin-top:3px;font-size:12px;font-weight:600;color:var(--faint);letter-spacing:.01em}
+.auto-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.auto-specs div{background:var(--fill);border-radius:14px;padding:11px 13px;min-width:0}
+.auto-specs dt{font-size:11px;font-weight:600;color:var(--quiet);line-height:1.4}
+.auto-specs dd{margin-top:2px;font-size:13.5px;font-weight:800;letter-spacing:-.025em;line-height:1.45}
+.auto-use h4{font-size:12px;font-weight:800;color:var(--quiet);letter-spacing:-.01em}
+.auto-use p{margin-top:4px;font-size:13.5px;font-weight:600;line-height:1.65}
+.auto-price{display:grid;gap:2px;border-radius:16px;background:var(--amber-soft);padding:13px 15px;min-width:0}
+.auto-price-label{font-size:11.5px;font-weight:800;color:var(--amber-strong);letter-spacing:-.01em}
+.auto-price strong{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+.auto-price-note{font-size:12px;color:var(--quiet);line-height:1.5}
+.auto-body .btn{width:100%;margin-top:auto;font-size:15px}
 
 /* ---------- Flow meter ---------- */
 .flow-layout{display:grid;gap:16px;min-width:0}
@@ -553,12 +600,13 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
         <path d="M7 17.5c3-4 6 4 9 0s6 4 9 0" fill="none" stroke="#07101E" stroke-width="2.4" stroke-linecap="round"/>
         <path d="M9.5 23.5h13" fill="none" stroke="#07101E" stroke-width="2.4" stroke-linecap="round"/>
       </svg>
-      <span>IH 보일러 기술중개<small>산업용 유도가열 온수보일러</small></span>
+      <span>IH 보일러 기술중개<small>보일러 · 계측기 · 자동화 설비</small></span>
     </a>
     <nav class="nav" aria-label="주요 섹션">
       <a href="#strengths">핵심 강점</a>
-      <a href="#lineup">제품 라인업</a>
+      <a href="#lineup">IH 보일러</a>
       <a href="#flowmeter">초음파 유량계</a>
+      <a href="#automation">자동화 설비</a>
       <a href="#calculator">절감 계산기</a>
       <a href="#quote">견적 문의</a>
     </nav>
@@ -659,6 +707,32 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
           </svg>
           <figcaption>비접촉 유도가열 단면 개념도 · 실제 구조는 사양에 따라 달라질 수 있습니다</figcaption>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CATEGORY STRIP ================= -->
+  <section class="category-strip" aria-label="취급 품목 카테고리">
+    <div class="container">
+      <div class="category-grid">
+        <a class="category-card" href="#lineup">
+          <span class="category-num">01</span>
+          <strong>유도가열 보일러</strong>
+          <span class="category-desc">IH 산업용 온수보일러 · 30~800kW</span>
+          <svg class="category-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+        <a class="category-card" href="#flowmeter">
+          <span class="category-num">02</span>
+          <strong>초음파 유량계</strong>
+          <span class="category-desc">외벽 부착형 휴대용 · TDS-100H 계열</span>
+          <svg class="category-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+        <a class="category-card" href="#automation">
+          <span class="category-num">03</span>
+          <strong>3축 자동화 설비</strong>
+          <span class="category-desc">자동 나사 체결기 · 자동 접착제 도포기</span>
+          <svg class="category-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
       </div>
     </div>
   </section>
@@ -957,7 +1031,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
           </div>
 
           <div class="flow-actions">
-            <button type="button" class="btn btn-amber" id="flowToQuote">초음파 유량계 견적 문의 <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+            <button type="button" class="btn btn-amber" id="flowToQuote" data-quote-item="초음파 유량계 (TDS-100H)">초음파 유량계 견적 문의 <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
             <a class="btn btn-outline" href="#lineup">IH 보일러 라인업 보기</a>
           </div>
         </div>
@@ -969,6 +1043,136 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
           <p><strong>현장 배관의 구경·재질·유체·온도만 알려주시면 센서 사양과 수량별 견적을 정리해 드립니다.</strong> 인증·통관 요건과 국내 설치 지원 범위는 주문 전 함께 확인해 안내드립니다.</p>
         </div>
         <p class="fineprint">※ 국내 시세는 동급 사양 국내 유통가를 참고한 값이며, 확정 견적은 센서 구경·고온 옵션·수량·환율과 인증·통관 요건 확인 후 안내드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUTOMATION ================= -->
+  <section class="section section-alt" id="automation" aria-labelledby="automation-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">추가 품목 · 3축 자동화 설비</span>
+        <h2 class="section-title" id="automation-title">탁상에 올려놓고 쓰는 3축 자동 나사 체결기 · 접착제 도포기</h2>
+        <p class="section-lead">전자부품·가전·LED·자동차 전장 조립라인의 반복 체결과 정밀 도포를 자동화하는 데스크톱 3축 설비를 기술중개 라인업에 추가했습니다. 두 설비 모두 AC 220V 단상으로 현장 전원에 바로 연결할 수 있습니다.</p>
+      </div>
+
+      <div class="auto-grid">
+        <article class="auto-card" aria-labelledby="auto-screw-title">
+          <figure class="auto-visual">
+            <svg viewBox="0 0 360 190" role="img" aria-labelledby="screw-diagram-title screw-diagram-desc">
+              <title id="screw-diagram-title">3축 탁상형 자동 나사 체결기 개념도</title>
+              <desc id="screw-diagram-desc">탁상용 직교 갠트리 위 X, Y, Z 3축 캐리지에 전동 드라이버 유닛을 장착해 작업대 위 제품의 나사를 자동으로 체결하는 구조.</desc>
+              <rect x="34" y="150" width="292" height="14" rx="5" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+              <rect x="96" y="126" width="168" height="24" rx="5" fill="#0F2238" stroke="#2A4668" stroke-width="1.4"/>
+              <circle cx="118" cy="138" r="3" fill="#F5A524"/>
+              <circle cx="146" cy="138" r="3" fill="#F5A524"/>
+              <circle cx="174" cy="138" r="3" fill="#F5A524"/>
+              <circle cx="202" cy="138" r="3" fill="#F5A524"/>
+              <circle cx="230" cy="138" r="3" fill="#F5A524"/>
+              <rect x="48" y="30" width="14" height="120" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+              <rect x="298" y="30" width="14" height="120" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+              <rect x="48" y="30" width="264" height="14" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+              <rect x="164" y="44" width="44" height="34" rx="6" fill="#0F2038" stroke="#F5A524" stroke-width="1.6"/>
+              <rect x="181" y="78" width="10" height="46" rx="3" fill="#F5A524"/>
+              <rect x="177" y="124" width="18" height="6" rx="2" fill="#B8680D"/>
+              <path d="M186 130v10" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+              <path d="M250 62v26" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="m244 84 6 6 6-6" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="250" y="54" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="middle">Z</text>
+              <text x="326" y="96" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="middle">Y</text>
+              <text x="266" y="20" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="end">X / Y / Z 3-AXIS</text>
+              <text x="180" y="180" font-size="11.5" font-weight="600" fill="#A9B7C9" text-anchor="middle">M1~M8 · 토크 1~25 kgf·cm · ±0.02 mm</text>
+            </svg>
+            <figcaption>3축 직교 로봇 + 전동 드라이버 유닛 개념도</figcaption>
+          </figure>
+          <div class="auto-body">
+            <div>
+              <p class="cap-tier">산업 자동화 · 조립 설비</p>
+              <h3 class="auto-title" id="auto-screw-title">3축 탁상형 자동 나사 체결기</h3>
+              <p class="auto-sub">Desktop 3-Axis Auto Screw Robot</p>
+            </div>
+            <dl class="auto-specs">
+              <div><dt>작업 범위</dt><dd>X/Y/Z 3축 · 약 400×300×100 mm</dd></div>
+              <div><dt>반복 정밀도</dt><dd>±0.02 mm</dd></div>
+              <div><dt>체결 속도</dt><dd>1.2~1.5초/개</dd></div>
+              <div><dt>대응 규격</dt><dd>M1 ~ M8</dd></div>
+              <div><dt>토크</dt><dd>1~25 kgf·cm</dd></div>
+              <div><dt>전원 · 에어</dt><dd>AC 220V 단상 · 에어 0.4~0.6 MPa</dd></div>
+            </dl>
+            <div class="auto-use">
+              <h4>추천 용도</h4>
+              <p>전자부품, 가전, LED, 자동차 전장 하청 조립라인 — 반복 체결 인건비 절감 및 토크 불량 방지</p>
+            </div>
+            <div class="auto-price">
+              <span class="auto-price-label">참고 가격대 · 별도 안내</span>
+              <strong>280만 ~ 450만 원대</strong>
+              <span class="auto-price-note">엔트리/사양별 상이 · 중국 직수입 기준</span>
+            </div>
+            <button type="button" class="btn btn-amber" data-quote-item="3축 자동 나사 체결기">나사 체결기 견적 문의 <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+        </article>
+
+        <article class="auto-card" aria-labelledby="auto-glue-title">
+          <figure class="auto-visual">
+            <svg viewBox="0 0 360 190" role="img" aria-labelledby="glue-diagram-title glue-diagram-desc">
+              <title id="glue-diagram-title">3축 탁상형 자동 접착제 도포기 개념도</title>
+              <desc id="glue-diagram-desc">탁상용 직교 갠트리 위 3축 캐리지에 도포 주사기와 노즐을 장착해 작업대 위 기판에 점, 선, 원호 모양으로 접착제를 자동 도포하는 구조.</desc>
+              <rect x="34" y="150" width="292" height="14" rx="5" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+              <rect x="96" y="126" width="168" height="24" rx="5" fill="#0F2238" stroke="#2A4668" stroke-width="1.4"/>
+              <path d="M112 138c16-9 30-9 44 0s28 9 44 0 28-9 44 0" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="112" cy="138" r="2.6" fill="#FBBF24"/>
+              <circle cx="244" cy="138" r="2.6" fill="#FBBF24"/>
+              <rect x="48" y="30" width="14" height="120" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+              <rect x="298" y="30" width="14" height="120" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+              <rect x="48" y="30" width="264" height="14" rx="4" fill="#1C3350" stroke="#41618A" stroke-width="1.4"/>
+              <rect x="164" y="44" width="44" height="28" rx="6" fill="#0F2038" stroke="#F5A524" stroke-width="1.6"/>
+              <rect x="176" y="72" width="20" height="36" rx="5" fill="#0F2038" stroke="#38BDF8" stroke-width="1.6"/>
+              <rect x="180" y="80" width="12" height="20" rx="2" fill="#38BDF8" opacity=".72"/>
+              <path d="M182 108h8l-2 9-2 5-2-5z" fill="#F5A524"/>
+              <path d="M120 116c22-16 48 8 72-2s36-10 54 2" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5"/>
+              <path d="M250 62v26" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="m244 84 6 6 6-6" fill="none" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="250" y="54" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="middle">Z</text>
+              <text x="326" y="96" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="middle">Y</text>
+              <text x="266" y="20" font-size="10.5" font-weight="700" fill="#7DD3FC" text-anchor="end">X / Y / Z · 티칭 펜던트</text>
+              <text x="180" y="180" font-size="11.5" font-weight="600" fill="#A9B7C9" text-anchor="middle">±0.025 mm · 500~800 mm/s · 999개 프로그램</text>
+            </svg>
+            <figcaption>3축 직교 로봇 + 정밀 도포 노즐 개념도</figcaption>
+          </figure>
+          <div class="auto-body">
+            <div>
+              <p class="cap-tier">산업 자동화 · 정밀 도포 설비</p>
+              <h3 class="auto-title" id="auto-glue-title">3축 탁상형 자동 접착제 도포기</h3>
+              <p class="auto-sub">Desktop 3-Axis Glue Dispenser</p>
+            </div>
+            <dl class="auto-specs">
+              <div><dt>작업 범위</dt><dd>X/Y/Z 3축 · 300~380 mm급</dd></div>
+              <div><dt>반복 정밀도</dt><dd>±0.025 mm</dd></div>
+              <div><dt>최대 이동속도</dt><dd>500~800 mm/s</dd></div>
+              <div><dt>대응 액체</dt><dd>에폭시·실리콘·UV·순간접착제·핫멜트</dd></div>
+              <div><dt>제어 방식</dt><dd>티칭 펜던트 · 최대 999개 프로그램 저장</dd></div>
+              <div><dt>전원</dt><dd>AC 220V 단상</dd></div>
+            </dl>
+            <div class="auto-use">
+              <h4>추천 용도</h4>
+              <p>PCB 방수 코팅, 케이스 실링, 정밀 부품 본딩 — 점·선·원호 자동 도포</p>
+            </div>
+            <div class="auto-price">
+              <span class="auto-price-label">참고 가격대 · 별도 안내</span>
+              <strong>350만 ~ 650만 원대</strong>
+              <span class="auto-price-note">사양·펌프 구성별 상이 · 중국 직수입 기준</span>
+            </div>
+            <button type="button" class="btn btn-amber" data-quote-item="3축 자동 접착제 도포기">접착제 도포기 견적 문의 <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+        </article>
+      </div>
+
+      <div class="lineup-meta">
+        <div class="notice">
+          <svg aria-hidden="true"><use href="#i-info"></use></svg>
+          <p><strong>적용 제품·체결 나사·도포액과 작업 범위만 알려주시면 축 구성과 토크·펌프 사양을 선정해 견적을 정리해 드립니다.</strong> 전원(AC 220V 단상)·에어 조건과 국내 인증·통관 요건을 주문 전 함께 확인합니다.</p>
+        </div>
+        <p class="fineprint">※ 참고 가격대는 엔트리/사양과 펌프·옵션 구성, 수량, 환율에 따라 달라지는 도입가 기준입니다. 확정 견적은 사양서와 옵션 확인 후 안내드립니다.</p>
       </div>
     </div>
   </section>
@@ -1091,13 +1295,14 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
     <div class="container quote-layout">
       <div class="section-head quote-head">
         <span class="eyebrow">견적 문의</span>
-        <h2 class="section-title" id="quote-title">현장에 맞는 IH 보일러·계측기 사양과 견적을 받아보세요</h2>
+        <h2 class="section-title" id="quote-title">현장에 맞는 보일러·계측기·자동화 설비 사양과 견적을 받아보세요</h2>
         <p class="section-lead">업체 정보와 관심 품목, 필요 사양을 남겨주시면 확인 후 사양과 예상 견적을 안내드립니다. 입력 내용은 자동 저장되며, 아래 버튼으로 메일을 바로 보내거나 Pickle에 정리를 요청할 수 있습니다.</p>
         <ul class="quote-points">
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>30~800kW 용량별 맞춤 사양 제안</li>
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>해외 우수 제조사 3곳 FOB/CIF 비교 견적 예정</li>
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>국내 현장 설치·시운전·KC 확인 별도 협의</li>
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>초음파 유량계(TDS-100H) 사양·수량별 맞춤 견적</li>
+          <li><svg aria-hidden="true"><use href="#i-check"></use></svg>3축 자동화 설비(나사 체결기·접착제 도포기) 도입 사양 컨설팅</li>
         </ul>
       </div>
 
@@ -1113,6 +1318,8 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
               <select id="interest" name="interest" data-key="quote.interest">
                 <option value="IH 유도가열 온수보일러 (30~800kW)">IH 유도가열 온수보일러 (30~800kW)</option>
                 <option value="초음파 유량계 (TDS-100H)">초음파 유량계 (TDS-100H)</option>
+                <option value="3축 자동 나사 체결기">3축 자동 나사 체결기</option>
+                <option value="3축 자동 접착제 도포기">3축 자동 접착제 도포기</option>
               </select>
               <svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
@@ -1169,10 +1376,10 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
         <path d="M7 17.5c3-4 6 4 9 0s6 4 9 0" fill="none" stroke="#07101E" stroke-width="2.4" stroke-linecap="round"/>
         <path d="M9.5 23.5h13" fill="none" stroke="#07101E" stroke-width="2.4" stroke-linecap="round"/>
       </svg>
-      <span>IH 유도가열 온수보일러 · 초음파 유량계 기술중개</span>
+      <span>IH 보일러 · 초음파 유량계 · 3축 자동화 설비 기술중개</span>
     </div>
     <p class="footer-line">한국 산업설비 수입·기술중개 · 담당 Mr. Park · 문의 qkrehdxor81a@gmail.com</p>
-    <p class="footer-copy">© 2026 IH 유도가열 온수보일러 · 초음파 유량계 기술중개</p>
+    <p class="footer-copy">© 2026 IH 보일러 · 초음파 유량계 · 3축 자동화 설비 기술중개</p>
   </div>
 </footer>
 
@@ -1367,6 +1574,25 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
   /* ---------------- Quote form ---------------- */
   var FLOW_ITEM = '초음파 유량계 (TDS-100H)';
   var BOILER_ITEM = 'IH 유도가열 온수보일러 (30~800kW)';
+  var SCREW_ITEM = '3축 자동 나사 체결기';
+  var GLUE_ITEM = '3축 자동 접착제 도포기';
+  var ITEM_META = {};
+  ITEM_META[BOILER_ITEM] = {
+    label: '필요 용량 (t/h 또는 kW)', placeholder: '예: 100kW / 2t/h',
+    field: '필요 용량(t/h 또는 kW)', name: 'IH 유도가열 온수보일러', subject: '[IH 유도가열 보일러 견적 요청]'
+  };
+  ITEM_META[FLOW_ITEM] = {
+    label: '측정 배관 구경 · 필요 수량', placeholder: '예: DN50 · 2대',
+    field: '측정 배관 구경·수량', name: '초음파 유량계(TDS-100H 계열)', subject: '[초음파 유량계 견적 요청]'
+  };
+  ITEM_META[SCREW_ITEM] = {
+    label: '체결 나사 규격 · 필요 수량', placeholder: '예: M3 나사 · 2대',
+    field: '체결 나사 규격·수량', name: '3축 자동 나사 체결기', subject: '[3축 자동 나사 체결기 견적 요청]'
+  };
+  ITEM_META[GLUE_ITEM] = {
+    label: '도포액 · 적용 공정·수량', placeholder: '예: PCB 방수코팅 · 1대',
+    field: '도포액·적용 공정·수량', name: '3축 자동 접착제 도포기', subject: '[3축 자동 접착제 도포기 견적 요청]'
+  };
   var form = $('#quoteForm');
   var companyEl = $('#company');
   var interestEl = $('#interest');
@@ -1407,34 +1633,34 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
     };
   }
 
-  function isFlowItem(){
-    return interestEl.value === FLOW_ITEM;
+  function currentMeta(){
+    return ITEM_META[interestEl.value] || ITEM_META[BOILER_ITEM];
+  }
+
+  function isBoilerItem(){
+    return interestEl.value === BOILER_ITEM;
   }
 
   function updateInterestUI(){
-    if (isFlowItem()) {
-      capacityLabel.textContent = '측정 배관 구경 · 필요 수량';
-      capacityEl.placeholder = '예: DN50 · 2대';
-    } else {
-      capacityLabel.textContent = '필요 용량 (t/h 또는 kW)';
-      capacityEl.placeholder = '예: 100kW / 2t/h';
-    }
+    var meta = currentMeta();
+    capacityLabel.textContent = meta.label;
+    capacityEl.placeholder = meta.placeholder;
   }
 
   function buildMail(){
     var f = getFormData();
-    var isFlow = isFlowItem();
-    var subject = (isFlow ? '[초음파 유량계 견적 요청] ' : '[IH 유도가열 보일러 견적 요청] ') + (f.company || '업체명 미입력');
+    var meta = currentMeta();
+    var subject = meta.subject + ' ' + (f.company || '업체명 미입력');
     var lines = [
-      '안녕하세요, ' + (isFlow ? '초음파 유량계(TDS-100H 계열)' : 'IH 유도가열 온수보일러') + ' 견적을 요청드립니다.',
+      '안녕하세요, ' + meta.name + ' 견적을 요청드립니다.',
       '',
       '· 관심 품목: ' + (f.interest || '-'),
       '· 업체명/지역: ' + (f.company || '-'),
       '· 업종: ' + (f.industry || '-'),
-      '· ' + (isFlow ? '측정 배관 구경·수량' : '필요 용량(t/h 또는 kW)') + ': ' + (f.capacity || '-'),
+      '· ' + meta.field + ': ' + (f.capacity || '-'),
       '· 연락처: ' + (f.contact || '-')
     ];
-    if (calcUsed && !isFlow) {
+    if (calcUsed && isBoilerItem()) {
       var c = compute();
       lines.push(
         '',
@@ -1531,17 +1757,18 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
     }
   });
 
-  /* ---------------- Flow meter -> Quote bridge ---------------- */
-  var flowToQuote = $('#flowToQuote');
-  if (flowToQuote) {
-    flowToQuote.addEventListener('click', function(){
-      interestEl.value = FLOW_ITEM;
+  /* ---------------- Product -> Quote bridge ---------------- */
+  $$('[data-quote-item]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.getAttribute('data-quote-item');
+      if (!ITEM_META[item]) return;
+      interestEl.value = item;
       store.set('quote.interest', interestEl.value);
       updateInterestUI();
       syncMailtoHref();
 
       if (!formStatus.classList.contains('is-error')) {
-        formStatus.textContent = '관심 품목이 ‘초음파 유량계 (TDS-100H)’로 선택되었습니다. 업체명과 연락처를 입력해 주세요.';
+        formStatus.textContent = '관심 품목이 ‘' + item + '’로 선택되었습니다. 업체명과 연락처를 입력해 주세요.';
       }
 
       var quoteSection = $('#quote');
@@ -1556,7 +1783,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
         window.setTimeout(function(){ try { companyEl.focus({ preventScroll: true }); } catch(e) { companyEl.focus(); } }, reduceMotion ? 0 : 520);
       }
     });
-  }
+  });
 
   /* ---------------- Init ---------------- */
   selectTab('100');
