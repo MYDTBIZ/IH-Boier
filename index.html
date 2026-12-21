@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07101E">
-<meta name="description" content="전열봉 스케일 고장 없는 전자기 유도(IH) 산업용 온수보일러. 물과 전기를 완전히 분리한 비접촉 유도가열, 30~800kW 맞춤 사양 설계와 설치 지원.">
-<title>IH 유도가열 온수보일러 · 기술중개</title>
+<meta name="description" content="전열봉 스케일 고장 없는 전자기 유도(IH) 산업용 온수보일러와 외벽 부착형 휴대용 초음파 유량계(TDS-100H 계열). 물과 전기를 완전히 분리한 비접촉 유도가열, 30~800kW 맞춤 사양 설계와 계측기 기술중개·설치 지원.">
+<title>IH 유도가열 온수보일러 · 초음파 유량계 기술중개</title>
 <style>
 /* ============================================================
    IH 유도가열 온수보일러 · 기술중개 (단일 파일 랜딩 페이지)
@@ -296,6 +296,49 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .notice strong{font-weight:800}
 .fineprint{font-size:12px;line-height:1.65;color:var(--quiet);padding:0 2px}
 
+/* ---------- Flow meter ---------- */
+.flow-layout{display:grid;gap:16px;min-width:0}
+@media (min-width:920px){.flow-layout{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;align-items:stretch}}
+.flow-visual{
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;
+  background:radial-gradient(520px 300px at 80% 0%,rgba(245,165,36,.16),transparent 62%),linear-gradient(155deg,#071223 0%,#0C2039 100%);
+  color:var(--on-navy);border-radius:var(--radius-lg);padding:16px 16px 18px;
+  border:1px solid rgba(255,255,255,.08);
+}
+.flow-visual svg{width:100%;height:auto}
+.flow-visual text{font-family:inherit}
+.flow-visual figcaption{font-size:11.5px;color:#8FA2B8;text-align:center;line-height:1.55;margin-top:2px;padding:0 6px}
+.flow-badge{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  font-size:12px;font-weight:700;color:#D7E2EF;letter-spacing:-.01em;line-height:1.4;
+}
+.flow-card{
+  display:grid;gap:18px;min-width:0;align-content:start;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 18px 22px;
+}
+@media (min-width:600px){.flow-card{padding:26px}}
+.flow-card .cap-tier{margin-bottom:6px}
+.flow-title{font-size:clamp(1.3rem,4.4vw,1.7rem);font-weight:800;letter-spacing:-.035em;line-height:1.3;text-wrap:balance}
+.flow-advantage{font-size:14.5px;line-height:1.72;color:var(--quiet)}
+.flow-advantage strong{color:var(--text);font-weight:800}
+.flow-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.flow-metrics div{background:var(--fill);border-radius:14px;padding:10px 8px;text-align:center;min-width:0}
+.flow-metrics dt{font-size:11px;font-weight:600;color:var(--quiet);line-height:1.35}
+.flow-metrics dd{margin-top:2px;font-size:14px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.flow-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:560px){.flow-specs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow-specs div{background:var(--fill);border-radius:14px;padding:11px 13px;min-width:0}
+.flow-specs dt{font-size:11px;font-weight:600;color:var(--quiet);line-height:1.4}
+.flow-specs dd{margin-top:2px;font-size:13.5px;font-weight:800;letter-spacing:-.025em;line-height:1.45}
+.flow-price{display:grid;gap:7px;border-radius:18px;background:var(--amber-soft);padding:15px 16px;min-width:0}
+.flow-price h4{font-size:12.5px;font-weight:800;color:var(--amber-strong);letter-spacing:-.01em}
+.flow-price-line{font-size:14.5px;font-weight:600;line-height:1.6;color:var(--text)}
+.flow-price-line strong{font-weight:800;color:var(--amber-strong)}
+.flow-price-note{font-size:12.5px;line-height:1.65;color:var(--quiet)}
+.flow-actions{display:flex;flex-wrap:wrap;gap:10px}
+.flow-actions .btn{flex:1 1 200px}
+
 /* ---------- Calculator ---------- */
 .section-calc{
   background:
@@ -515,6 +558,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
     <nav class="nav" aria-label="주요 섹션">
       <a href="#strengths">핵심 강점</a>
       <a href="#lineup">제품 라인업</a>
+      <a href="#flowmeter">초음파 유량계</a>
       <a href="#calculator">절감 계산기</a>
       <a href="#quote">견적 문의</a>
     </nav>
@@ -805,6 +849,130 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
     </div>
   </section>
 
+  <!-- ================= FLOW METER ================= -->
+  <section class="section" id="flowmeter" aria-labelledby="flowmeter-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">추가 품목 · 초음파 유량계</span>
+        <h2 class="section-title" id="flowmeter-title">배관을 자르지 않고, 외벽에서 바로 유량을 잽니다</h2>
+        <p class="section-lead">플랜트 배관 시운전·유량 점검·설비 검증에 쓰는 외벽 부착형 휴대용 초음파 유량계(TDS-100H 계열)를 기술중개 라인업에 추가했습니다.</p>
+      </div>
+
+      <div class="flow-layout">
+        <figure class="flow-visual">
+          <span class="flow-badge"><span class="pulse-dot" aria-hidden="true"></span>TDS-100H 계열 · 외벽 부착형</span>
+          <svg viewBox="0 0 480 342" role="img" aria-labelledby="flow-diagram-title flow-diagram-desc">
+            <title id="flow-diagram-title">외벽 부착형 초음파 유량계 측정 개념도</title>
+            <desc id="flow-diagram-desc">배관 위 외벽에 클램프로 고정한 센서 2개가 초음파를 주고받아 유량을 계산하고, 케이블로 연결된 휴대형 표시부에 유량과 유속, 누적량이 표시되는 구조.</desc>
+            <defs>
+              <linearGradient id="fmPipe" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4B6A8F"/>
+                <stop offset=".5" stop-color="#1D3550"/>
+                <stop offset="1" stop-color="#0F2238"/>
+              </linearGradient>
+              <linearGradient id="fmWater" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#0EA5E9"/>
+                <stop offset="1" stop-color="#38BDF8"/>
+              </linearGradient>
+              <radialGradient id="fmGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#F5A524" stop-opacity=".26"/>
+                <stop offset="1" stop-color="#F5A524" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <circle cx="240" cy="240" r="150" fill="url(#fmGlow)"/>
+
+            <!-- handheld display unit -->
+            <g transform="translate(296 26)">
+              <rect x="0" y="0" width="162" height="112" rx="16" fill="#0F2038" stroke="#3E5C82" stroke-width="1.6"/>
+              <rect x="12" y="12" width="138" height="60" rx="9" fill="#061322" stroke="#2A4668" stroke-width="1.4"/>
+              <text x="81" y="40" font-size="19" font-weight="800" fill="#FBBF24" text-anchor="middle">125.6 m³/h</text>
+              <text x="81" y="58" font-size="8.6" font-weight="500" fill="#8FA2B8" text-anchor="middle">유속 1.84 m/s · 누적 12,480 m³</text>
+              <circle cx="28" cy="90" r="4.5" fill="#3E5C82"/>
+              <circle cx="46" cy="90" r="4.5" fill="#3E5C82"/>
+              <circle cx="64" cy="90" r="4.5" fill="#F5A524"/>
+              <rect x="88" y="85" width="62" height="10" rx="5" fill="#1C3350"/>
+            </g>
+            <text x="377" y="160" font-size="12" font-weight="600" fill="#A9B7C9" text-anchor="middle">휴대형 표시부 · 514g</text>
+
+            <!-- cables from clamp-on sensors to display unit -->
+            <path d="M162 188 C 196 148, 244 128, 298 100" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+            <path d="M246 188 C 258 158, 274 136, 298 116" fill="none" stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+
+            <!-- pipe -->
+            <rect x="20" y="212" width="440" height="66" rx="33" fill="url(#fmPipe)" stroke="#41618A" stroke-width="1.5"/>
+            <rect x="26" y="224" width="428" height="42" rx="21" fill="url(#fmWater)" opacity=".82"/>
+            <path class="flow" d="M46 245h380" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 14"/>
+            <path d="m428 238 8 7-8 7" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- clamp-on sensors -->
+            <rect x="140" y="184" width="44" height="30" rx="8" fill="#F5A524" stroke="#B8680D" stroke-width="1.8"/>
+            <rect x="148" y="176" width="28" height="10" rx="4" fill="#B8680D"/>
+            <rect x="224" y="184" width="44" height="30" rx="8" fill="#F5A524" stroke="#B8680D" stroke-width="1.8"/>
+            <rect x="232" y="176" width="28" height="10" rx="4" fill="#B8680D"/>
+
+            <!-- ultrasonic V path through fluid -->
+            <path d="M162 214 204 262 246 214" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+            <circle cx="162" cy="214" r="3.4" fill="#FBBF24"/>
+            <circle cx="204" cy="262" r="3.4" fill="#FBBF24"/>
+            <circle cx="246" cy="214" r="3.4" fill="#FBBF24"/>
+
+            <text x="24" y="142" font-size="12.5" font-weight="800" fill="#FBBF24">클램프 센서 2개</text>
+            <text x="24" y="160" font-size="11" font-weight="500" fill="#A9B7C9">배관 외벽 부착 · V경로 초음파 측정</text>
+            <text x="240" y="312" font-size="14" font-weight="800" fill="#EAF1F9" text-anchor="middle">배관 절단 · 단수 없이 외벽에 클램프 부착</text>
+            <text x="240" y="331" font-size="12" font-weight="500" fill="#A9B7C9" text-anchor="middle">유량 · 유속 · 누적량 동시 측정</text>
+          </svg>
+          <figcaption>외벽 부착형 초음파 유량계 측정 개념도 · 센서 2개를 배관 외벽에 클램프로 고정해 초음파 시간차로 유량을 계산합니다</figcaption>
+        </figure>
+
+        <div class="flow-card">
+          <div>
+            <p class="cap-tier">계측기 · 플랜트 배관 유량 측정</p>
+            <h3 class="flow-title">외벽 부착형 휴대용 초음파 유량계 (TDS-100H 계열)</h3>
+            <p class="flow-advantage">배관 절단·단수 없이 외벽에 <strong>센서 2개만 클램프로 부착</strong>해 <strong>유량·유속·누적량</strong>을 측정합니다. 가동 중인 냉각수·공업용수·약품 라인을 멈추지 않고 점검할 수 있어 시운전과 설비 검증에 적합합니다.</p>
+          </div>
+
+          <dl class="flow-metrics">
+            <div><dt>측정 항목</dt><dd>유량·유속·누적량</dd></div>
+            <div><dt>정확도</dt><dd>±1% 이내</dd></div>
+            <div><dt>본체 무게</dt><dd>514g</dd></div>
+          </dl>
+
+          <dl class="flow-specs">
+            <div><dt>측정 배관</dt><dd>DN15 ~ DN6000mm (1/2" ~ 240")</dd></div>
+            <div><dt>배관 재질</dt><dd>탄소강·스테인리스·주철·PVC·구리 등</dd></div>
+            <div><dt>측정 유체</dt><dd>물·해수·공업용수·산/알칼리·유류 등 초음파 투과 액체</dd></div>
+            <div><dt>정확도 · 유속</dt><dd>±1% 이내 · 유속 ±32 m/s</dd></div>
+            <div><dt>응답시간</dt><dd>0~999초 설정</dd></div>
+            <div><dt>액체 온도</dt><dd>-30℃ ~ +160℃ (고온 센서 옵션 시 +180℃)</dd></div>
+            <div><dt>배터리</dt><dd>내장 충전 배터리 · 12~15시간 연속 측정</dd></div>
+            <div><dt>데이터 저장</dt><dd>SD카드 · 데이터 로거 (2,000라인+)</dd></div>
+            <div><dt>휴대성</dt><dd>본체 514g · 현장 휴대형</dd></div>
+          </dl>
+
+          <div class="flow-price">
+            <h4>참고 가격 안내</h4>
+            <p class="flow-price-line">국내 시세 <strong>85~154만 원대</strong> 대비 <strong>합리적인 B2B 직수입·기술중개 공급</strong></p>
+            <p class="flow-price-note">동급 사양 국내 유통가를 기준으로 한 참고치이며, 센서 구경·고온 옵션·수량에 따라 사양·수량별 맞춤 견적으로 안내드립니다.</p>
+          </div>
+
+          <div class="flow-actions">
+            <button type="button" class="btn btn-amber" id="flowToQuote">초음파 유량계 견적 문의하기 <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+            <a class="btn btn-outline" href="#lineup">IH 보일러 라인업 보기</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lineup-meta">
+        <div class="notice">
+          <svg aria-hidden="true"><use href="#i-info"></use></svg>
+          <p><strong>현장 배관의 구경·재질·유체·온도만 알려주시면 센서 사양과 수량별 견적을 정리해 드립니다.</strong> 인증·통관 요건과 국내 설치 지원 범위는 주문 전 함께 확인해 안내드립니다.</p>
+        </div>
+        <p class="fineprint">※ 국내 시세는 동급 사양 국내 유통가를 참고한 값이며, 확정 견적은 센서 구경·고온 옵션·수량·환율과 인증·통관 요건 확인 후 안내드립니다.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= CALCULATOR ================= -->
   <section class="section section-calc" id="calculator" aria-labelledby="calc-title">
     <div class="container">
@@ -923,12 +1091,13 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
     <div class="container quote-layout">
       <div class="section-head quote-head">
         <span class="eyebrow">견적 문의</span>
-        <h2 class="section-title" id="quote-title">현장에 맞는 IH 보일러 사양과 견적을 받아보세요</h2>
-        <p class="section-lead">업체 정보와 필요 용량을 남겨주시면 확인 후 사양과 예상 견적을 안내드립니다. 입력 내용은 자동 저장되며, 아래 버튼으로 메일을 바로 보내거나 Pickle에 정리를 요청할 수 있습니다.</p>
+        <h2 class="section-title" id="quote-title">현장에 맞는 IH 보일러·계측기 사양과 견적을 받아보세요</h2>
+        <p class="section-lead">업체 정보와 관심 품목, 필요 사양을 남겨주시면 확인 후 사양과 예상 견적을 안내드립니다. 입력 내용은 자동 저장되며, 아래 버튼으로 메일을 바로 보내거나 Pickle에 정리를 요청할 수 있습니다.</p>
         <ul class="quote-points">
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>30~800kW 용량별 맞춤 사양 제안</li>
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>해외 우수 제조사 3곳 FOB/CIF 비교 견적 예정</li>
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>국내 현장 설치·시운전·KC 확인 별도 협의</li>
+          <li><svg aria-hidden="true"><use href="#i-check"></use></svg>초음파 유량계(TDS-100H) 사양·수량별 맞춤 견적</li>
         </ul>
       </div>
 
@@ -937,6 +1106,16 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
           <div class="form-field">
             <label for="company">업체명 / 지역</label>
             <input id="company" name="company" type="text" autocomplete="organization" placeholder="예: 울산 OO세차장 / 온산" data-key="quote.company">
+          </div>
+          <div class="form-field">
+            <label for="interest">관심 품목</label>
+            <div class="select-wrap">
+              <select id="interest" name="interest" data-key="quote.interest">
+                <option value="IH 유도가열 온수보일러 (30~800kW)">IH 유도가열 온수보일러 (30~800kW)</option>
+                <option value="초음파 유량계 (TDS-100H)">초음파 유량계 (TDS-100H)</option>
+              </select>
+              <svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
           </div>
           <div class="form-field">
             <label for="industry">업종</label>
@@ -953,7 +1132,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
             </div>
           </div>
           <div class="form-field">
-            <label for="capacity">필요 용량 (t/h 또는 kW)</label>
+            <label for="capacity" id="capacityLabel">필요 용량 (t/h 또는 kW)</label>
             <input id="capacity" name="capacity" type="text" placeholder="예: 100kW / 2t/h" data-key="quote.capacity">
           </div>
           <div class="form-field">
@@ -990,10 +1169,10 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
         <path d="M7 17.5c3-4 6 4 9 0s6 4 9 0" fill="none" stroke="#07101E" stroke-width="2.4" stroke-linecap="round"/>
         <path d="M9.5 23.5h13" fill="none" stroke="#07101E" stroke-width="2.4" stroke-linecap="round"/>
       </svg>
-      <span>IH 유도가열 온수보일러 기술중개</span>
+      <span>IH 유도가열 온수보일러 · 초음파 유량계 기술중개</span>
     </div>
     <p class="footer-line">한국 산업설비 수입·기술중개 · 담당 Mr. Park · 문의 qkrehdxor81a@gmail.com</p>
-    <p class="footer-copy">© 2026 IH 유도가열 온수보일러 기술중개</p>
+    <p class="footer-copy">© 2026 IH 유도가열 온수보일러 · 초음파 유량계 기술중개</p>
   </div>
 </footer>
 
@@ -1186,12 +1365,17 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
   });
 
   /* ---------------- Quote form ---------------- */
+  var FLOW_ITEM = '초음파 유량계 (TDS-100H)';
+  var BOILER_ITEM = 'IH 유도가열 온수보일러 (30~800kW)';
   var form = $('#quoteForm');
   var companyEl = $('#company');
+  var interestEl = $('#interest');
   var industryEl = $('#industry');
   var capacityEl = $('#capacity');
+  var capacityLabel = $('#capacityLabel');
   var contactEl = $('#contact');
   var mailtoBtn = $('#mailtoBtn');
+  var promptBtn = $('#promptBtn');
   var formStatus = $('#formStatus');
   var defaultStatus = formStatus.textContent;
   var mailFallback = $('#mailFallback');
@@ -1216,24 +1400,41 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
   function getFormData(){
     return {
       company: companyEl.value.trim(),
+      interest: interestEl.value,
       industry: industryEl.value,
       capacity: capacityEl.value.trim(),
       contact: contactEl.value.trim()
     };
   }
 
+  function isFlowItem(){
+    return interestEl.value === FLOW_ITEM;
+  }
+
+  function updateInterestUI(){
+    if (isFlowItem()) {
+      capacityLabel.textContent = '측정 배관 구경 · 필요 수량';
+      capacityEl.placeholder = '예: DN50 · 2대';
+    } else {
+      capacityLabel.textContent = '필요 용량 (t/h 또는 kW)';
+      capacityEl.placeholder = '예: 100kW / 2t/h';
+    }
+  }
+
   function buildMail(){
     var f = getFormData();
-    var subject = '[IH 유도가열 보일러 견적 요청] ' + (f.company || '업체명 미입력');
+    var isFlow = isFlowItem();
+    var subject = (isFlow ? '[초음파 유량계 견적 요청] ' : '[IH 유도가열 보일러 견적 요청] ') + (f.company || '업체명 미입력');
     var lines = [
-      '안녕하세요, IH 유도가열 온수보일러 견적을 요청드립니다.',
+      '안녕하세요, ' + (isFlow ? '초음파 유량계(TDS-100H 계열)' : 'IH 유도가열 온수보일러') + ' 견적을 요청드립니다.',
       '',
+      '· 관심 품목: ' + (f.interest || '-'),
       '· 업체명/지역: ' + (f.company || '-'),
       '· 업종: ' + (f.industry || '-'),
-      '· 필요 용량(t/h 또는 kW): ' + (f.capacity || '-'),
+      '· ' + (isFlow ? '측정 배관 구경·수량' : '필요 용량(t/h 또는 kW)') + ': ' + (f.capacity || '-'),
       '· 연락처: ' + (f.contact || '-')
     ];
-    if (calcUsed) {
+    if (calcUsed && !isFlow) {
       var c = compute();
       lines.push(
         '',
@@ -1257,7 +1458,10 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 
   function syncMailtoHref(){
     mailtoBtn.href = buildMail().url;
+    if (promptBtn) promptBtn.href = 'prompt:' + (interestEl.value || BOILER_ITEM) + ' 견적 요청 정리해줘';
   }
+
+  interestEl.addEventListener('change', updateInterestUI);
 
   mailtoBtn.addEventListener('click', function(e){
     var f = getFormData();
@@ -1305,6 +1509,9 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
     store.set('quote.industry', industryEl.value);
     capacityEl.value = capText;
     store.set('quote.capacity', capacityEl.value);
+    interestEl.value = BOILER_ITEM;
+    store.set('quote.interest', interestEl.value);
+    updateInterestUI();
     syncMailtoHref();
 
     if (!formStatus.classList.contains('is-error')) {
@@ -1324,8 +1531,36 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
     }
   });
 
+  /* ---------------- Flow meter -> Quote bridge ---------------- */
+  var flowToQuote = $('#flowToQuote');
+  if (flowToQuote) {
+    flowToQuote.addEventListener('click', function(){
+      interestEl.value = FLOW_ITEM;
+      store.set('quote.interest', interestEl.value);
+      updateInterestUI();
+      syncMailtoHref();
+
+      if (!formStatus.classList.contains('is-error')) {
+        formStatus.textContent = '관심 품목이 ‘초음파 유량계 (TDS-100H)’로 선택되었습니다. 업체명과 연락처를 입력해 주세요.';
+      }
+
+      var quoteSection = $('#quote');
+      if (quoteSection) {
+        try { quoteSection.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
+        catch(e) { quoteSection.scrollIntoView(); }
+      }
+      form.classList.remove('is-flash');
+      void form.offsetWidth;
+      form.classList.add('is-flash');
+      if (!companyEl.value.trim()) {
+        window.setTimeout(function(){ try { companyEl.focus({ preventScroll: true }); } catch(e) { companyEl.focus(); } }, reduceMotion ? 0 : 520);
+      }
+    });
+  }
+
   /* ---------------- Init ---------------- */
   selectTab('100');
+  updateInterestUI();
   recalc();
 })();
 </script>
